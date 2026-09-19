@@ -8,7 +8,7 @@ interface ConfettiProps {
   occasion: Occasion;
   triggerKey?: string | number;
 }
-
+// this are new changes
 export function ConfettiBurst({ occasion, triggerKey }: ConfettiProps) {
   const fireParticles = useCallback(() => {
     // Check prefers-reduced-motion
