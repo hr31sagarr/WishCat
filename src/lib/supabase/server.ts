@@ -1,0 +1,183 @@
+import { createClient } from "@supabase/supabase-js";
+import { CreateCardInput, WishCard } from "@/types/card";
+import { mockStore } from "./mock";
+
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+export const isServerSupabaseConfigured = Boolean(supabaseUrl && serviceRoleKey);
+
+export function getServerSupabase() {
+  if (!isServerSupabaseConfigured) return null;
+  return createClient(supabaseUrl!, serviceRoleKey!, {
+    auth: {
+      persistSession: false,
+    },
+  });
+}
+
+/**
+ * Uploads a base64-encoded compressed image to Supabase Storage.
+ */
+export async function uploadCardPhoto(
+  cardId: string,
+  base64Data: string,
+  index = 0
+): Promise<string | null> {
+  const supabase = getServerSupabase();
+  if (!supabase) {
+    return base64Data;
+  }
+
+  try {
+    const matches = base64Data.match(/^data:([A-Za-z-+/]+);base64,(.+)$/);
+    if (!matches || matches.length !== 3) {
+      return null;
+    }
+
+    const mimeType = matches[1];
+    const buffer = Buffer.from(matches[2], "base64");
+    const extension = mimeType.split("/")[1] || "jpg";
+    const filePath = `card-${cardId}-${index}-${Date.now()}.${extension}`;
+
+    const { error } = await supabase.storage
+      .from("card-photos")
+      .upload(filePath, buffer, {
+        contentType: mimeType,
+        upsert: true,
+      });
+
+    if (error) {
+      console.error("Supabase storage upload error:", error);
+      return null;
+    }
+
+    const { data: publicUrlData } = supabase.storage
+      .from("card-photos")
+      .getPublicUrl(filePath);
+
+    return publicUrlData.publicUrl;
+  } catch (err) {
+    console.error("Error processing photo upload:", err);
+    return null;
+  }
+}
+
+/**
+ * Uploads multiple base64 photos and returns the array of URLs.
+ */
+export async function uploadMultipleCardPhotos(
+  cardId: string,
+  base64List: string[]
+): Promise<string[]> {
+  const urls: string[] = [];
+  for (let i = 0; i < base64List.length; i++) {
+    const url = await uploadCardPhoto(cardId, base64List[i], i);
+    if (url) urls.push(url);
+  }
+  return urls;
+}
+
+/**
+ * Fetches a single wish card by ID (server-side).
+ */
+export async function fetchCardById(id: string): Promise<WishCard | null> {
+  const supabase = getServerSupabase();
+  if (!supabase) {
+    return mockStore.getCard(id);
+  }
+
+  try {
+    const { data, error } = await supabase
+      .from("cards")
+      .select("*")
+      .eq("id", id)
+      .single();
+
+    if (error || !data) {
+      return mockStore.getCard(id);
+    }
+
+    const card = data as WishCard;
+    // Normalize photo_paths if empty or legacy
+    if (!card.photo_paths && card.photo_path) {
+      card.photo_paths = [card.photo_path];
+    } else if (!card.photo_paths) {
+      card.photo_paths = [];
+    }
+
+    return card;
+  } catch {
+    return mockStore.getCard(id);
+  }
+}
+
+/**
+ * Inserts a new card into Supabase (or mock store).
+ */
+export async function insertCard(
+  id: string,
+  input: CreateCardInput,
+  photoUrls: string[]
+): Promise<WishCard> {
+  const now = new Date();
+  const expiresAt = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
+
+  const cardRecord: WishCard = {
+    id,
+    occasion: input.occasion,
+    receiver_name: input.receiver_name,
+    relation: input.relation,
+    age_or_years: input.age_or_years ?? null,
+    message: input.message,
+    tone: input.tone,
+    cat_id: input.cat_id,
+    frame_id: input.frame_id,
+    photo_path: photoUrls[0] || null,
+    photo_paths: photoUrls,
+    created_at: now.toISOString(),
+    expires_at: expiresAt.toISOString(),
+  };
+
+  const supabase = getServerSupabase();
+  if (!supabase) {
+    return mockStore.saveCard(cardRecord);
+  }
+
+  const { data, error } = await supabase
+    .from("cards")
+    .insert([cardRecord])
+    .select()
+    .single();
+
+  if (error) {
+    console.error("Supabase insert error, falling back to local store:", error);
+    return mockStore.saveCard(cardRecord);
+  }
+
+  return data as WishCard;
+}
+
+/**
+ * Deletes cards that have expired past 30 days.
+ */
+export async function deleteExpiredCards(): Promise<{ deletedCards: number }> {
+  const supabase = getServerSupabase();
+  if (!supabase) {
+    const count = mockStore.deleteExpired();
+    return { deletedCards: count };
+  }
+
+  const { data, error } = await supabase
+    .from("cards")
+    .delete()
+    .lt("expires_at", new Date().toISOString())
+    .select("id");
+
+  if (error) {
+    console.error("Error executing deleteExpiredCards:", error);
+    return { deletedCards: 0 };
+  }
+
+  return { deletedCards: data?.length ?? 0 };
+}

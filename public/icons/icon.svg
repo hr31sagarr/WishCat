@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="128" fill="#ea580c"/>
+  <circle cx="256" cy="270" r="140" fill="#f97316"/>
+  <!-- Ears -->
+  <polygon points="150,180 120,70 210,140" fill="#f97316"/>
+  <polygon points="155,170 135,90 195,145" fill="#fda4af"/>
+  <polygon points="362,180 392,70 302,140" fill="#f97316"/>
+  <polygon points="357,170 377,90 317,145" fill="#fda4af"/>
+  <!-- Eyes -->
+  <circle cx="205" cy="250" r="28" fill="#1c1917"/>
+  <circle cx="198" cy="242" r="10" fill="#ffffff"/>
+  <circle cx="307" cy="250" r="28" fill="#1c1917"/>
+  <circle cx="300" cy="242" r="10" fill="#ffffff"/>
+  <!-- Nose & Smile -->
+  <polygon points="256,295 242,280 270,280" fill="#f43f5e"/>
+  <path d="M 235 305 C 245 320, 256 320, 256 300 C 256 320, 267 320, 277 305" stroke="#1c1917" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <!-- Party Hat -->
+  <polygon points="256,60 210,170 302,170" fill="#a855f7"/>
+  <circle cx="256" cy="55" r="16" fill="#facc15"/>
+</svg>

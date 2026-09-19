@@ -1,26 +1,238 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fdfbf7;
+  --foreground: #1c1917;
+  --card-bg: #ffffff;
+  --primary: #f97316;
+  --primary-hover: #ea580c;
+  --border: #f3f4f6;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --card-bg: #1e293b;
+  --primary: #fb923c;
+  --primary-hover: #f97316;
+  --border: #334155;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+  touch-action: manipulation;
+}
+
+/* Custom Micro Animations for Original Cats */
+@keyframes tailWag {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes browRaise {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  30%, 70% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pawTap {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  20% {
+    transform: translateY(-6px);
+  }
+  40% {
+    transform: translateY(0);
+  }
+  60% {
+    transform: translateY(-6px);
+  }
+  80% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pawWiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes headBob {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+
+@keyframes floatZ1 {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(6px, -12px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(12px, -24px) scale(1.1);
+  }
+}
+
+@keyframes floatZ2 {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.7);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate(8px, -14px) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(16px, -28px) scale(1.2);
+  }
+}
+
+@keyframes floatZ3 {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.7);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translate(10px, -16px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(20px, -32px) scale(1.3);
+  }
+}
+
+@keyframes sleepBreath {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03, 1.05);
+  }
+}
+
+@keyframes sleepBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes earPerk {
+  0% {
+    transform: rotate(-10deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* Cake & Candle Animations */
+@keyframes candleFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  25% {
+    transform: scale(1.08, 0.94) rotate(-3deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(0.96, 1.05) rotate(2deg);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(1.04, 0.98) rotate(-1deg);
+    opacity: 0.92;
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0.9;
+    transform: translateY(0) scale(0.8);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translateY(-12px) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24px) scale(1.6);
+  }
+}
+
+/* Floating Balloons & Hearts */
+@keyframes floatBalloon1 {
+  0%, 100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(4deg);
+  }
+}
+
+@keyframes floatBalloon2 {
+  0%, 100% {
+    transform: translateY(0px) rotate(4deg);
+  }
+  50% {
+    transform: translateY(-22px) rotate(-3deg);
+  }
+}
+
+@keyframes floatHeart1 {
+  0%, 100% {
+    transform: translateY(0px) scale(1) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-15px) scale(1.15) rotate(5deg);
+  }
+}
+
+@keyframes floatHeart2 {
+  0%, 100% {
+    transform: translateY(0px) scale(0.95) rotate(6deg);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.1) rotate(-4deg);
+  }
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

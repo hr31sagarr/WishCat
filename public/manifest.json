@@ -1,0 +1,22 @@
+{
+  "name": "WishCat - Animated Cat Wish Cards",
+  "short_name": "WishCat",
+  "description": "Send personalized animated birthday and anniversary wish cards delivered by funny cats.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdfbf7",
+  "theme_color": "#f97316",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
