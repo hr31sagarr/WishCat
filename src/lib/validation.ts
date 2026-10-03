@@ -30,6 +30,7 @@ export const createCardSchema = z.object({
     .max(120, "Must be under 120")
     .nullable()
     .optional(),
+  birthday_date: z.string().nullable().optional(),
   message: z
     .string()
     .trim()

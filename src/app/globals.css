@@ -1,29 +1,100 @@
 @import "tailwindcss";
 
+@theme {
+  --font-serif: var(--font-serif), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-sans), "Inter", system-ui, sans-serif;
+}
+
 :root {
-  --background: #fdfbf7;
-  --foreground: #1c1917;
+  --background: #fdfaf6;
+  --foreground: #1c1816;
   --card-bg: #ffffff;
-  --primary: #f97316;
-  --primary-hover: #ea580c;
-  --border: #f3f4f6;
+  --card-border: #ede6da;
+  --primary: #e11d48;
+  --primary-hover: #be123c;
+  --gold: #f59e0b;
+  --rose: #fb7185;
 }
 
 .dark {
-  --background: #0f172a;
-  --foreground: #f8fafc;
-  --card-bg: #1e293b;
-  --primary: #fb923c;
-  --primary-hover: #f97316;
-  --border: #334155;
+  --background: #090614;
+  --foreground: #fcf9f5;
+  --card-bg: #150f24;
+  --card-border: #2d1e4a;
+  --primary: #f43f5e;
+  --primary-hover: #e11d48;
+  --gold: #fbbf24;
+  --rose: #f43f5e;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   overflow-x: hidden;
   touch-action: manipulation;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Glass luxury styles */
+.glass-luxury {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(244, 63, 94, 0.2);
+}
+
+.dark .glass-luxury {
+  background: rgba(21, 15, 36, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(244, 63, 94, 0.25);
+}
+
+/* Loving & Vibrant Gradients */
+.loving-gradient-text {
+  background: linear-gradient(135deg, #ff4d79 0%, #ff758c 30%, #ff8e53 70%, #feb47b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cosmic-gradient-text {
+  background: linear-gradient(135deg, #f43f5e 0%, #ec4899 35%, #c084fc 70%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #f43f5e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.rose-gold-text {
+  background: linear-gradient(135deg, #ff6584 0%, #f43f5e 40%, #ffb199 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Shimmer animation */
+@keyframes warmShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-badge {
+  background: linear-gradient(90deg, rgba(244,63,94,0.15) 0%, rgba(251,191,36,0.3) 50%, rgba(244,63,94,0.15) 100%);
+  background-size: 200% 100%;
+  animation: warmShimmer 4s ease-in-out infinite;
 }
 
 /* Custom Micro Animations for Original Cats */
@@ -223,6 +294,16 @@ body {
   50% {
     transform: translateY(-20px) scale(1.1) rotate(-4deg);
   }
+}
+
+@keyframes lockShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.animate-lock-shake {
+  animation: lockShake 0.4s ease-in-out;
 }
 
 /* Reduced Motion Compliance */

@@ -129,6 +129,7 @@ export async function insertCard(
     receiver_name: input.receiver_name,
     relation: input.relation,
     age_or_years: input.age_or_years ?? null,
+    birthday_date: input.birthday_date || null,
     message: input.message,
     tone: input.tone,
     cat_id: input.cat_id,
@@ -151,6 +152,14 @@ export async function insertCard(
     .single();
 
   if (error) {
+    // If Supabase table does not yet have birthday_date column, retry without it
+    if (error.message && (error.message.includes("birthday_date") || error.code === "PGRST204")) {
+      const { birthday_date: _, ...fallbackRecord } = cardRecord;
+      const retry = await supabase.from("cards").insert([fallbackRecord]).select().single();
+      if (!retry.error) {
+        return { ...(retry.data as WishCard), birthday_date: input.birthday_date || null };
+      }
+    }
     console.error("Supabase insert error, falling back to local store:", error);
     return mockStore.saveCard(cardRecord);
   }

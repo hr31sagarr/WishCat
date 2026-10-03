@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { useCreator } from "@/context/CreatorContext";
-import { Button } from "@/components/ui/Button";
 import { ArrowLeft, ArrowRight, RefreshCw, CheckCircle2 } from "lucide-react";
 
 export function StepWish() {
@@ -27,32 +26,32 @@ export function StepWish() {
   return (
     <div className="space-y-6 animate-[fadeIn_0.25s_ease-out]">
       <div className="text-center">
-        <h2 className="text-2xl sm:text-3xl font-black text-stone-900 dark:text-white tracking-tight">
-          Pick or Write a Wish
+        <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white tracking-tight">
+          Select or Write Your Wish
         </h2>
-        <p className="text-sm text-stone-500 dark:text-stone-400 mt-1">
-          Select one of our cat-crafted wishes or edit it freely!
+        <p className="text-xs sm:text-sm text-stone-400 mt-1">
+          Pick one of our curated birthday wishes or craft a personal message.
         </p>
       </div>
 
       {errorMessage && (
-        <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-sm font-medium text-center">
+        <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs sm:text-sm font-medium text-center">
           {errorMessage}
         </div>
       )}
 
       {/* Suggested Wishes header + Shuffle button */}
       <div className="flex items-center justify-between">
-        <span className="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
-          Suggestions for you
+        <span className="text-xs font-semibold uppercase tracking-wider text-amber-300">
+          Curated Suggestions
         </span>
         <button
           type="button"
           onClick={handleShuffle}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-400 hover:text-amber-700 active:scale-95 transition-all cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-300 hover:text-amber-200 active:scale-95 transition-all cursor-pointer"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${isRotating ? "animate-spin" : ""}`} />
-          Shuffle suggestions
+          <RefreshCw className={`w-3.5 h-3.5 ${isRotating ? "animate-spin text-amber-400" : ""}`} />
+          <span>Shuffle wishes</span>
         </button>
       </div>
 
@@ -71,15 +70,15 @@ export function StepWish() {
               }}
               className={`p-3.5 rounded-2xl border-2 transition-all cursor-pointer select-none text-left flex items-start gap-3 ${
                 isSelected
-                  ? "bg-amber-500/10 border-amber-500 text-stone-900 dark:text-white shadow-sm"
-                  : "bg-white dark:bg-stone-800 border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300 hover:border-amber-300"
+                  ? "bg-gradient-to-r from-rose-500/25 to-pink-500/25 border-pink-400 text-white shadow-md shadow-rose-500/20 scale-[1.01]"
+                  : "bg-[#140b24] border-pink-500/20 text-pink-200/80 hover:border-pink-400/40"
               }`}
             >
               <div className="shrink-0 mt-0.5">
                 {isSelected ? (
-                  <CheckCircle2 className="w-5 h-5 text-amber-500" />
+                  <CheckCircle2 className="w-5 h-5 text-rose-400" />
                 ) : (
-                  <div className="w-5 h-5 rounded-full border-2 border-stone-300 dark:border-stone-600" />
+                  <div className="w-5 h-5 rounded-full border border-pink-500/30" />
                 )}
               </div>
               <p className="text-sm font-medium leading-relaxed">
@@ -94,9 +93,9 @@ export function StepWish() {
       <div className="space-y-2">
         <label
           htmlFor="customMessage"
-          className="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400"
+          className="block text-xs font-bold uppercase tracking-wider text-pink-300"
         >
-          Customize Wish Message
+          Personalize Wish Message
         </label>
         <textarea
           id="customMessage"
@@ -105,32 +104,32 @@ export function StepWish() {
           onChange={(e) => updateField("message", e.target.value)}
           placeholder="Personalize your wish message here..."
           maxLength={500}
-          className="w-full px-4 py-3 rounded-2xl bg-white dark:bg-stone-800 border-2 border-stone-200 dark:border-stone-700 focus:border-amber-500 dark:focus:border-amber-400 focus:outline-none text-sm leading-relaxed text-stone-900 dark:text-white transition-all shadow-sm"
+          className="w-full px-4 py-3.5 rounded-2xl bg-[#140b24] border-2 border-pink-500/30 focus:border-pink-300 focus:outline-none text-sm leading-relaxed text-white placeholder-pink-300/40 transition-all shadow-inner font-medium"
         />
-        <div className="flex justify-between text-[11px] text-stone-400">
-          <span>Purr-sonalize with memories!</span>
+        <div className="flex justify-between text-[11px] text-pink-300/70">
+          <span>Make it personal & memorable! 💕</span>
           <span>{message.length} / 500</span>
         </div>
       </div>
 
       {/* Navigation Buttons */}
       <div className="flex gap-3 pt-2">
-        <Button
-          variant="secondary"
-          size="lg"
+        <button
+          type="button"
           onClick={prevStep}
-          leftIcon={<ArrowLeft className="w-5 h-5" />}
+          className="px-5 py-3.5 rounded-2xl bg-[#140b24] border border-pink-500/30 hover:border-pink-400 text-pink-200 font-semibold text-sm transition-all cursor-pointer flex items-center gap-1.5"
         >
-          Back
-        </Button>
-        <Button
-          fullWidth
-          size="lg"
+          <ArrowLeft className="w-4 h-4" />
+          <span>Back</span>
+        </button>
+        <button
+          type="button"
           onClick={() => nextStep()}
-          rightIcon={<ArrowRight className="w-5 h-5" />}
+          className="flex-1 flex items-center justify-center gap-2.5 py-4 px-6 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 text-white font-bold text-sm shadow-xl shadow-rose-500/35 hover:scale-[1.02] active:scale-98 transition-all cursor-pointer"
         >
-          Choose Cat & Frame
-        </Button>
+          <span>Choose Cat & Frame</span>
+          <ArrowRight className="w-4 h-4 text-white" />
+        </button>
       </div>
     </div>
   );

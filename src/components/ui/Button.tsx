@@ -34,15 +34,15 @@ export function Button({
 
   const variantClasses = {
     primary:
-      "bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500 text-white shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:brightness-105 active:brightness-95",
+      "bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 text-white shadow-lg shadow-rose-500/25 hover:shadow-rose-500/40 hover:brightness-105 active:brightness-95",
     secondary:
-      "bg-stone-100 dark:bg-stone-800 text-stone-900 dark:text-white border border-stone-200 dark:border-stone-700 hover:bg-stone-200 dark:hover:bg-stone-700",
+      "bg-[#150b28] text-pink-100 border border-pink-500/30 hover:bg-[#20103c] hover:border-pink-400/50",
     outline:
-      "bg-transparent border-2 border-orange-500 text-orange-600 dark:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-950/20",
+      "bg-transparent border-2 border-pink-500 text-pink-400 hover:bg-pink-950/20",
     ghost:
-      "bg-transparent text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800",
+      "bg-transparent text-pink-200/80 hover:bg-pink-950/30 hover:text-white",
     danger:
-      "bg-rose-500 text-white hover:bg-rose-600 shadow-md shadow-rose-500/20",
+      "bg-rose-600 text-white hover:bg-rose-500 shadow-md shadow-rose-500/20",
   }[variant];
 
   const widthClass = fullWidth ? "w-full" : "";

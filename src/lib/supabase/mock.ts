@@ -16,6 +16,7 @@ if (!globalThis.__WISHCAT_CARDS__) {
     receiver_name: "Alex",
     relation: "friend",
     age_or_years: 25,
+    birthday_date: "10-25",
     message: "Happy 25th birthday Alex! My human says you are the coolest friend ever. I still think I'm cooler, but you're a close second. Have a purr-fect day!",
     tone: "funny",
     cat_id: "party",

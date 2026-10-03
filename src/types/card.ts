@@ -14,6 +14,7 @@ export interface WishCard {
   receiver_name: string;
   relation: Relation;
   age_or_years?: number | null;
+  birthday_date?: string | null;
   message: string;
   tone: Tone;
   cat_id: CatId;
@@ -29,6 +30,7 @@ export interface CreateCardInput {
   receiver_name: string;
   relation: Relation;
   age_or_years?: number | null;
+  birthday_date?: string | null;
   message: string;
   tone: Tone;
   cat_id: CatId;

@@ -68,40 +68,40 @@ export function ShareModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-[fadeIn_0.2s_ease-out]">
-      <div className="w-full max-w-sm bg-white dark:bg-stone-900 rounded-3xl p-6 shadow-2xl border border-stone-200 dark:border-stone-800 text-stone-900 dark:text-white relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-[fadeIn_0.2s_ease-out]">
+      <div className="w-full max-w-sm bg-[#160c2b] rounded-3xl p-6 shadow-2xl border border-pink-500/30 text-white relative shadow-pink-950/40">
         {onClose && (
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 text-stone-400 hover:text-stone-600 dark:hover:text-stone-200 text-lg p-1"
+            className="absolute top-4 right-4 text-pink-300/60 hover:text-white text-lg p-1 transition-colors cursor-pointer"
           >
             ✕
           </button>
         )}
 
         <div className="text-center mb-5">
-          <div className="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center mx-auto mb-3 shadow-inner">
-            <Sparkles className="w-6 h-6" />
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-rose-500/20 to-purple-500/20 border border-pink-500/30 text-rose-400 flex items-center justify-center mx-auto mb-3 shadow-inner">
+            <Sparkles className="w-6 h-6 text-pink-400" />
           </div>
-          <h3 className="text-xl font-black">Card is Ready to Send!</h3>
-          <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
+          <h3 className="text-xl font-bold font-serif">Card is Ready to Send! ✨</h3>
+          <p className="text-xs text-pink-200/70 mt-1">
             Send this magical link to {receiverName}
           </p>
         </div>
 
         {/* Link preview input */}
-        <div className="flex items-center gap-2 p-2.5 rounded-2xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 mb-4">
+        <div className="flex items-center gap-2 p-2.5 rounded-2xl bg-[#0e071b] border border-pink-500/25 mb-4">
           <input
             type="text"
             readOnly
             value={cardUrl}
-            className="w-full bg-transparent text-xs font-mono text-stone-700 dark:text-stone-300 focus:outline-none select-all px-1"
+            className="w-full bg-transparent text-xs font-mono text-pink-100 focus:outline-none select-all px-1"
           />
           <button
             onClick={handleCopy}
-            className="shrink-0 p-2 rounded-xl bg-white dark:bg-stone-700 shadow-sm hover:bg-stone-50 active:scale-95 transition-all text-xs font-bold flex items-center gap-1 text-stone-800 dark:text-stone-100"
+            className="shrink-0 p-2 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 border border-pink-400/30 active:scale-95 transition-all text-xs font-bold flex items-center gap-1 text-pink-100 cursor-pointer"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-pink-300" />}
             {copied ? "Copied" : "Copy"}
           </button>
         </div>
