@@ -9,6 +9,7 @@ interface CreatorState {
   occasion: Occasion;
   receiverName: string;
   ageOrYears: number | null;
+  birthdayDate: string | null;
   relation: Relation;
   tone: Tone;
   message: string;
@@ -49,6 +50,7 @@ export function CreatorProvider({
   const [occasion, setOccasion] = useState<Occasion>(initialOccasion);
   const [receiverName, setReceiverName] = useState("");
   const [ageOrYears, setAgeOrYears] = useState<number | null>(null);
+  const [birthdayDate, setBirthdayDate] = useState<string | null>(null);
   const [relation, setRelation] = useState<Relation>("friend");
   const [tone, setTone] = useState<Tone>("funny");
   const [message, setMessage] = useState("");
@@ -106,6 +108,7 @@ export function CreatorProvider({
         const parsed = JSON.parse(saved);
         if (parsed.receiverName) setReceiverName(parsed.receiverName);
         if (parsed.ageOrYears) setAgeOrYears(parsed.ageOrYears);
+        if (parsed.birthdayDate) setBirthdayDate(parsed.birthdayDate);
         if (parsed.relation) setRelation(parsed.relation);
         if (parsed.tone) setTone(parsed.tone);
         if (parsed.message) setMessage(parsed.message);
@@ -132,6 +135,7 @@ export function CreatorProvider({
         JSON.stringify({
           receiverName,
           ageOrYears,
+          birthdayDate,
           relation,
           tone,
           message,
@@ -143,7 +147,7 @@ export function CreatorProvider({
     } catch {
       // Ignore storage quota error
     }
-  }, [receiverName, ageOrYears, relation, tone, message, catId, frameId, photoBase64List]);
+  }, [receiverName, ageOrYears, birthdayDate, relation, tone, message, catId, frameId, photoBase64List]);
 
   const updateField = <K extends keyof CreatorState>(field: K, value: CreatorState[K]) => {
     switch (field) {
@@ -155,6 +159,9 @@ export function CreatorProvider({
         break;
       case "ageOrYears":
         setAgeOrYears(value as number | null);
+        break;
+      case "birthdayDate":
+        setBirthdayDate(value as string | null);
         break;
       case "relation":
         setRelation(value as Relation);
@@ -231,6 +238,7 @@ export function CreatorProvider({
         receiver_name: receiverName.trim(),
         relation,
         age_or_years: ageOrYears ? Number(ageOrYears) : null,
+        birthday_date: birthdayDate || null,
         message: message.trim(),
         tone,
         cat_id: catId,
@@ -268,6 +276,7 @@ export function CreatorProvider({
     setStep(1);
     setReceiverName("");
     setAgeOrYears(null);
+    setBirthdayDate(null);
     setMessage("");
     setPhotoBase64(null);
     setPhotoBase64List([]);
@@ -285,6 +294,7 @@ export function CreatorProvider({
         occasion,
         receiverName,
         ageOrYears,
+        birthdayDate,
         relation,
         tone,
         message,

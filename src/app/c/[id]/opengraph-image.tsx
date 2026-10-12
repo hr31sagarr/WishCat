@@ -7,6 +7,7 @@ export const size = {
 };
 
 export const contentType = "image/png";
+export const revalidate = 86400; // Cache OpenGraph image for 24 hours
 
 export default async function Image({
   params,

@@ -5,20 +5,32 @@ import { useTheme } from "@/context/ThemeContext";
 import { Sun, Moon } from "lucide-react";
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme, mounted } = useTheme();
+
+  if (!mounted) {
+    return (
+      <div
+        className={`w-9 h-9 rounded-xl bg-[var(--surface)] border border-[var(--border)] ${className}`}
+        aria-hidden="true"
+      />
+    );
+  }
 
   return (
     <button
       onClick={toggleTheme}
       type="button"
-      aria-label="Toggle dark mode"
-      className={`p-2.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-700 transition-all active:scale-90 border border-stone-200 dark:border-stone-700 shadow-sm ${className}`}
+      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      className={`w-9 h-9 rounded-xl flex items-center justify-center bg-[var(--surface)] border border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)] hover:bg-[var(--accent-soft)] transition-all duration-200 active:scale-90 shadow-sm ${className}`}
     >
-      {theme === "dark" ? (
-        <Sun className="w-5 h-5 text-amber-400 animate-[spin_10s_linear_infinite]" />
-      ) : (
-        <Moon className="w-5 h-5 text-indigo-600" />
-      )}
+      <span className="transition-transform duration-300 hover:rotate-12 block">
+        {theme === "dark" ? (
+          <Sun className="w-4 h-4 text-amber-400" />
+        ) : (
+          <Moon className="w-4 h-4 text-indigo-500" />
+        )}
+      </span>
     </button>
   );
 }

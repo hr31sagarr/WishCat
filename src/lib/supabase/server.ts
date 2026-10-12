@@ -129,6 +129,7 @@ export async function insertCard(
     receiver_name: input.receiver_name,
     relation: input.relation,
     age_or_years: input.age_or_years ?? null,
+    birthday_date: input.birthday_date || null,
     message: input.message,
     tone: input.tone,
     cat_id: input.cat_id,
@@ -151,6 +152,14 @@ export async function insertCard(
     .single();
 
   if (error) {
+    // If Supabase table does not yet have birthday_date column, retry without it
+    if (error.message && (error.message.includes("birthday_date") || error.code === "PGRST204")) {
+      const { birthday_date: _, ...fallbackRecord } = cardRecord;
+      const retry = await supabase.from("cards").insert([fallbackRecord]).select().single();
+      if (!retry.error) {
+        return { ...(retry.data as WishCard), birthday_date: input.birthday_date || null };
+      }
+    }
     console.error("Supabase insert error, falling back to local store:", error);
     return mockStore.saveCard(cardRecord);
   }
@@ -168,6 +177,39 @@ export async function deleteExpiredCards(): Promise<{ deletedCards: number }> {
     return { deletedCards: count };
   }
 
+  // 1. Fetch expired cards to discover photos that need removal from storage
+  const { data: expiredCards } = await supabase
+    .from("cards")
+    .select("id, photo_path, photo_paths")
+    .lt("expires_at", new Date().toISOString());
+
+  if (expiredCards && expiredCards.length > 0) {
+    const filePathsToRemove: string[] = [];
+    for (const card of expiredCards) {
+      const paths: string[] = [];
+      if (Array.isArray(card.photo_paths)) paths.push(...card.photo_paths);
+      if (card.photo_path) paths.push(card.photo_path);
+
+      for (const p of paths) {
+        if (!p || p.startsWith("data:")) continue;
+        // Extract filename from public URL: .../card-photos/<filename>
+        const parts = p.split("/card-photos/");
+        if (parts.length > 1) {
+          filePathsToRemove.push(parts[1]);
+        }
+      }
+    }
+
+    if (filePathsToRemove.length > 0) {
+      try {
+        await supabase.storage.from("card-photos").remove(filePathsToRemove);
+      } catch (storageErr) {
+        console.error("Error removing expired photos from storage:", storageErr);
+      }
+    }
+  }
+
+  // 2. Delete the expired database records
   const { data, error } = await supabase
     .from("cards")
     .delete()

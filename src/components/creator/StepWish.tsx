@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import { useCreator } from "@/context/CreatorContext";
-import { Button } from "@/components/ui/Button";
-import { ArrowLeft, ArrowRight, RefreshCw, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, RefreshCw, CheckCircle2, MessageSquare } from "lucide-react";
 
 export function StepWish() {
   const {
@@ -26,38 +25,43 @@ export function StepWish() {
 
   return (
     <div className="space-y-6 animate-[fadeIn_0.25s_ease-out]">
-      <div className="text-center">
-        <h2 className="text-2xl sm:text-3xl font-black text-stone-900 dark:text-white tracking-tight">
-          Pick or Write a Wish
+      {/* Step heading */}
+      <div className="text-center pb-2">
+        <div className="w-12 h-12 rounded-2xl bg-purple-50 dark:bg-purple-500/15 border border-purple-200 dark:border-purple-500/30 flex items-center justify-center mx-auto mb-3">
+          <MessageSquare className="w-6 h-6 text-purple-500 dark:text-purple-400" />
+        </div>
+        <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-tight">
+          Select or Write Your Wish
         </h2>
-        <p className="text-sm text-stone-500 dark:text-stone-400 mt-1">
-          Select one of our cat-crafted wishes or edit it freely!
+        <p className="text-sm text-[var(--text-muted)] mt-1">
+          Pick one of our curated birthday wishes or craft a personal message.
         </p>
       </div>
 
+      {/* Error */}
       {errorMessage && (
-        <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-sm font-medium text-center">
+        <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 text-sm font-medium text-center">
           {errorMessage}
         </div>
       )}
 
-      {/* Suggested Wishes header + Shuffle button */}
+      {/* Suggestions header */}
       <div className="flex items-center justify-between">
-        <span className="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
-          Suggestions for you
+        <span className="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
+          Curated Suggestions
         </span>
         <button
           type="button"
           onClick={handleShuffle}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-400 hover:text-amber-700 active:scale-95 transition-all cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:text-[var(--accent-hover)] active:scale-95 transition-all cursor-pointer"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${isRotating ? "animate-spin" : ""}`} />
-          Shuffle suggestions
+          <RefreshCw className={`w-3.5 h-3.5 transition-transform ${isRotating ? "animate-spin" : ""}`} />
+          <span>Shuffle</span>
         </button>
       </div>
 
       {/* Suggestions List */}
-      <div className="space-y-2.5 max-h-[290px] overflow-y-auto pr-1">
+      <div className="space-y-2 max-h-[280px] overflow-y-auto pr-1 scrollbar-thin">
         {wishSuggestions.map((suggestion, idx) => {
           const isSelected = message === suggestion;
           return (
@@ -69,20 +73,22 @@ export function StepWish() {
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") updateField("message", suggestion);
               }}
-              className={`p-3.5 rounded-2xl border-2 transition-all cursor-pointer select-none text-left flex items-start gap-3 ${
+              className={`p-3.5 rounded-xl border transition-all cursor-pointer select-none text-left flex items-start gap-3 ${
                 isSelected
-                  ? "bg-amber-500/10 border-amber-500 text-stone-900 dark:text-white shadow-sm"
-                  : "bg-white dark:bg-stone-800 border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300 hover:border-amber-300"
+                  ? "bg-[var(--accent-soft)] border-[var(--accent)] shadow-[0_0_0_3px_var(--accent-soft)]"
+                  : "bg-[var(--surface)] border-[var(--border)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
               }`}
             >
               <div className="shrink-0 mt-0.5">
                 {isSelected ? (
-                  <CheckCircle2 className="w-5 h-5 text-amber-500" />
+                  <CheckCircle2 className="w-4.5 h-4.5 text-[var(--accent)]" />
                 ) : (
-                  <div className="w-5 h-5 rounded-full border-2 border-stone-300 dark:border-stone-600" />
+                  <div className="w-4.5 h-4.5 rounded-full border-2 border-[var(--border)]" />
                 )}
               </div>
-              <p className="text-sm font-medium leading-relaxed">
+              <p className={`text-sm font-medium leading-relaxed ${
+                isSelected ? "text-[var(--accent)]" : "text-[var(--text-secondary)]"
+              }`}>
                 &ldquo;{suggestion}&rdquo;
               </p>
             </div>
@@ -90,47 +96,44 @@ export function StepWish() {
         })}
       </div>
 
-      {/* Custom Textarea for customization */}
+      {/* Custom Message */}
       <div className="space-y-2">
-        <label
-          htmlFor="customMessage"
-          className="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400"
-        >
-          Customize Wish Message
+        <label htmlFor="customMessage" className="block text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
+          Personalize Message
         </label>
         <textarea
           id="customMessage"
           rows={3}
           value={message}
           onChange={(e) => updateField("message", e.target.value)}
-          placeholder="Personalize your wish message here..."
+          placeholder="Write your own heartfelt birthday wish..."
           maxLength={500}
-          className="w-full px-4 py-3 rounded-2xl bg-white dark:bg-stone-800 border-2 border-stone-200 dark:border-stone-700 focus:border-amber-500 dark:focus:border-amber-400 focus:outline-none text-sm leading-relaxed text-stone-900 dark:text-white transition-all shadow-sm"
+          className="input-field resize-none leading-relaxed"
         />
-        <div className="flex justify-between text-[11px] text-stone-400">
-          <span>Purr-sonalize with memories!</span>
-          <span>{message.length} / 500</span>
+        <div className="flex justify-between text-[11px] text-[var(--text-muted)]">
+          <span>Make it personal & memorable 💕</span>
+          <span className={message.length > 450 ? "text-amber-500" : ""}>{message.length} / 500</span>
         </div>
       </div>
 
-      {/* Navigation Buttons */}
+      {/* Navigation */}
       <div className="flex gap-3 pt-2">
-        <Button
-          variant="secondary"
-          size="lg"
+        <button
+          type="button"
           onClick={prevStep}
-          leftIcon={<ArrowLeft className="w-5 h-5" />}
+          className="btn-secondary px-5 py-3.5"
         >
-          Back
-        </Button>
-        <Button
-          fullWidth
-          size="lg"
+          <ArrowLeft className="w-4 h-4" />
+          <span>Back</span>
+        </button>
+        <button
+          type="button"
           onClick={() => nextStep()}
-          rightIcon={<ArrowRight className="w-5 h-5" />}
+          className="btn-primary flex-1 py-3.5"
         >
-          Choose Cat & Frame
-        </Button>
+          <span>Choose Cat & Frame</span>
+          <ArrowRight className="w-4 h-4 shrink-0" />
+        </button>
       </div>
     </div>
   );

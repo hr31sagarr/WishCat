@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS public.cards (
   receiver_name VARCHAR(60) NOT NULL,
   relation VARCHAR(20) NOT NULL DEFAULT 'friend',
   age_or_years INT CHECK (age_or_years IS NULL OR (age_or_years >= 1 AND age_or_years <= 120)),
+  birthday_date VARCHAR(20),
   message TEXT NOT NULL,
   tone VARCHAR(20) NOT NULL CHECK (tone IN ('funny', 'emotional', 'roast')),
   cat_id VARCHAR(20) NOT NULL CHECK (cat_id IN ('judging', 'party', 'sleepy')),

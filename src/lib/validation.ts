@@ -30,6 +30,7 @@ export const createCardSchema = z.object({
     .max(120, "Must be under 120")
     .nullable()
     .optional(),
+  birthday_date: z.string().nullable().optional(),
   message: z
     .string()
     .trim()
@@ -44,7 +45,7 @@ export const createCardSchema = z.object({
   frame_id: z.enum(["polaroid", "neon", "sparkle", "floral"], {
     message: "Please choose a frame style",
   }),
-  photo_base64: z.string().nullable().optional(),
+  photo_base64: base64ImageSchema.nullable().optional(),
   photo_base64_list: z
     .array(base64ImageSchema)
     .max(6, "You can upload up to 6 photos")

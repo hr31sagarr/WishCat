@@ -53,8 +53,21 @@ export default function ReceiverActionButtons({ card }: { card: WishCard }) {
     }
   };
 
+  const thankYouText = `💖 Thank you so much for this adorable WishCat ${card.occasion} card! It truly made my day! 🐾✨`;
+  const thankYouUrl = `https://wa.me/?text=${encodeURIComponent(thankYouText)}`;
+
   return (
     <div className="space-y-2.5">
+      {/* Recipient Viral Reciprocity: Say Thanks */}
+      <a
+        href={thankYouUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 hover:from-rose-600 hover:to-pink-600 text-white font-bold text-sm shadow-lg shadow-rose-500/25 active:scale-95 transition-all text-center cursor-pointer"
+      >
+        <span>💖 Say Thanks to Sender via WhatsApp</span>
+      </a>
+
       <div className="grid grid-cols-2 gap-2">
         <a
           href={whatsappUrl}

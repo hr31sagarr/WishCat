@@ -1,199 +1,348 @@
 import React from "react";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
-import { CatRenderer } from "@/components/cats/CatRenderer";
-import { Sparkles, ArrowRight, Zap, ShieldCheck, HeartHandshake, Gift } from "lucide-react";
-import { CAT_CHARACTERS } from "@/lib/constants";
+import { BirthdayCountdown } from "@/components/ui/BirthdayCountdown";
+import { HeroInteractiveCardPreview } from "@/components/home/HeroInteractiveCardPreview";
+import { CatSpotlightShowcase } from "@/components/home/CatSpotlightShowcase";
+import { ExperienceWalkthrough } from "@/components/home/ExperienceWalkthrough";
+import { TestimonialsWall } from "@/components/home/TestimonialsWall";
+import {
+  Sparkles,
+  ArrowRight,
+  ShieldCheck,
+  Heart,
+  Gift,
+  Music,
+  Cake,
+  Play,
+} from "lucide-react";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#fdfbf7] dark:bg-[#0c0f17] text-stone-900 dark:text-stone-100 flex flex-col transition-colors duration-300">
-      {/* Top Navbar */}
-      <header className="w-full max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-6 flex items-center justify-between">
-        <div className="flex items-center gap-2 select-none">
-          <span className="text-3xl animate-bounce">🐱</span>
-          <div>
-            <span className="font-black text-xl sm:text-2xl tracking-tight bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500 bg-clip-text text-transparent">
-              WishCat
+    <div className="min-h-screen flex flex-col overflow-x-hidden bg-[var(--bg)] text-[var(--text-primary)] selection:bg-rose-500/20">
+
+      {/* ── AMBIENT BACKGROUND ORBS ── */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none -z-10 overflow-hidden"
+      >
+        {/* Top center warm rose bloom */}
+        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[800px] h-[500px] rounded-full bg-rose-500/10 dark:bg-rose-500/20 blur-[120px]" />
+        {/* Right purple aurora */}
+        <div className="absolute top-1/3 -right-40 w-[500px] h-[500px] rounded-full bg-purple-600/8 dark:bg-purple-600/15 blur-[150px]" />
+        {/* Bottom left amber warmth */}
+        <div className="absolute bottom-0 -left-40 w-[550px] h-[400px] rounded-full bg-amber-500/8 dark:bg-amber-500/12 blur-[140px]" />
+        {/* Subtle dot grid */}
+        <div
+          className="absolute inset-0 opacity-[0.03] dark:opacity-[0.04]"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle, #f43f5e 1px, transparent 1px)",
+            backgroundSize: "36px 36px",
+          }}
+        />
+      </div>
+
+      {/* ── NAVBAR ── */}
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-2 sticky top-0 z-50">
+        <header className="glass rounded-2xl px-5 py-3 sm:px-7 sm:py-3.5 flex items-center justify-between shadow-[0_2px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_20px_rgba(0,0,0,0.3)] border border-[var(--border)]">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2.5 select-none group shrink-0">
+            <span className="text-2xl group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 inline-block">
+              🐱
             </span>
-            <span className="hidden sm:inline-block ml-2 text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">
-              Free & No Signup
+            <span className="font-serif text-lg sm:text-xl font-bold tracking-tight text-[var(--text-primary)]">
+              Wish<span className="loving-gradient-text">Cat</span>
             </span>
+          </Link>
+
+          {/* Desktop Nav */}
+          <nav className="hidden md:flex items-center gap-6 text-xs font-semibold text-[var(--text-muted)]">
+            <a href="#preview" className="hover:text-[var(--accent)] transition-colors">
+              Card Preview
+            </a>
+            <a href="#countdown" className="hover:text-[var(--accent)] transition-colors">
+              Midnight Clock
+            </a>
+            <a href="#messengers" className="hover:text-[var(--accent)] transition-colors">
+              Delivery Cats
+            </a>
+            <a href="#journey" className="hover:text-[var(--accent)] transition-colors">
+              How It Works
+            </a>
+          </nav>
+
+          {/* Right actions */}
+          <div className="flex items-center gap-2.5">
+            <Link
+              href="/c/demo"
+              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors px-3.5 py-2 rounded-xl border border-[var(--border)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
+            >
+              <Play className="w-3 h-3 fill-current" />
+              <span>Live Demo</span>
+            </Link>
+            <ThemeToggle />
           </div>
-        </div>
+        </header>
+      </div>
 
-        <div className="flex items-center gap-3">
-          <Link
-            href="/c/demo"
-            className="text-xs sm:text-sm font-bold text-stone-600 dark:text-stone-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors hidden xs:inline-block"
-          >
-            See Sample Card
-          </Link>
-          <ThemeToggle />
-        </div>
-      </header>
+      {/* ── MAIN ── */}
+      <main className="flex-1 w-full">
 
-      {/* Hero Section */}
-      <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-12 flex flex-col items-center text-center">
-        {/* Quick Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-black bg-gradient-to-r from-amber-500/15 to-rose-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/25 mb-6 shadow-sm">
-          <Zap className="w-4 h-4 text-amber-500 fill-amber-500" />
-          <span>Zero Signup • Ready in 60 Seconds</span>
-        </div>
+        {/* ── HERO SECTION ── */}
+        <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-8 sm:pb-16 text-center">
 
-        {/* Big Headline */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-[1.08] max-w-3xl mb-6">
-          Send a Personalized Wish Delivered by a{" "}
-          <span className="bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500 bg-clip-text text-transparent underline decoration-amber-400/40 decoration-wavy underline-offset-8">
-            Funny Cat
-          </span>
-        </h1>
-
-        <p className="text-base sm:text-xl text-stone-600 dark:text-stone-300 max-w-2xl mb-10 leading-relaxed">
-          Create an animated birthday or anniversary card in under a minute.
-          Send the link via WhatsApp—they tap, the cat pops up, and confetti flies!
-        </p>
-
-        {/* Two Big Mobile-First Action Buttons */}
-        <div className="w-full max-w-md grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-14">
-          <Link
-            href="/create/birthday"
-            className="group relative flex items-center justify-center gap-3 py-4 sm:py-5 px-6 rounded-3xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-black text-lg sm:text-xl shadow-xl shadow-orange-500/30 hover:shadow-orange-500/45 hover:scale-[1.02] active:scale-95 transition-all text-center"
-          >
-            <span className="text-2xl group-hover:rotate-12 transition-transform">🎂</span>
-            <span>Birthday</span>
-            <ArrowRight className="w-5 h-5 ml-auto opacity-75 group-hover:translate-x-1 transition-transform" />
-          </Link>
-
-          <Link
-            href="/create/anniversary"
-            className="group relative flex items-center justify-center gap-3 py-4 sm:py-5 px-6 rounded-3xl bg-gradient-to-r from-rose-500 to-pink-500 text-white font-black text-lg sm:text-xl shadow-xl shadow-pink-500/30 hover:shadow-pink-500/45 hover:scale-[1.02] active:scale-95 transition-all text-center"
-          >
-            <span className="text-2xl group-hover:scale-125 transition-transform">💖</span>
-            <span>Anniversary</span>
-            <ArrowRight className="w-5 h-5 ml-auto opacity-75 group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </div>
-
-        {/* Meet The 3 Original Cats Section */}
-        <section className="w-full my-8">
-          <div className="text-center mb-8">
-            <span className="text-xs font-black uppercase tracking-widest text-amber-600 dark:text-amber-400">
-              Meet the Messengers
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-black mt-1">
-              3 Original Delivery Cats
-            </h2>
-            <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">
-              Tap any cat to hear their personality!
-            </p>
+          {/* Eyebrow label */}
+          <div className="inline-flex items-center gap-2 shimmer-badge pill pill-accent mb-6 shadow-sm">
+            <Heart className="w-3 h-3 text-rose-500 fill-rose-500" />
+            <span>The Midnight Birthday Experience</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            {CAT_CHARACTERS.map((cat) => (
-              <div
-                key={cat.id}
-                className="bg-white/80 dark:bg-stone-900/80 backdrop-blur-sm rounded-3xl p-6 border-2 border-stone-200/80 dark:border-stone-800 shadow-lg flex flex-col items-center text-center transition-all hover:-translate-y-1"
-              >
-                <div className="w-36 h-36 flex items-center justify-center mb-3">
-                  <CatRenderer catId={cat.id} className="w-full h-full" interactive={true} />
+          {/* H1 */}
+          <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.06] max-w-5xl mx-auto mb-6 text-[var(--text-primary)]">
+            An Unforgettable Birthday Reveal,{" "}
+            <span className="loving-gradient-text italic">
+              Unlocked at Midnight.
+            </span>
+          </h1>
+
+          {/* Sub-headline */}
+          <p className="text-base sm:text-lg md:text-xl text-[var(--text-secondary)] font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+            Send a private, heartwarming digital celebration guarded by whimsical
+            cats — complete with wax seal reveals, candle blowing, personal
+            letters, and cherished memories.
+          </p>
+
+          {/* CTA Buttons */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-10">
+            <Link
+              href="/create/birthday"
+              className="btn-primary w-full sm:w-auto text-sm sm:text-base"
+            >
+              <Cake className="w-5 h-5 shrink-0" />
+              <span>Design a Birthday Wish</span>
+              <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
+            </Link>
+
+            <Link
+              href="/create/anniversary"
+              className="btn-secondary w-full sm:w-auto text-sm sm:text-base border-[var(--border)]"
+            >
+              <Heart className="w-4 h-4 text-rose-500 fill-rose-500 shrink-0" />
+              <span>Anniversary Card</span>
+            </Link>
+          </div>
+
+          {/* Trust bar */}
+          <div className="flex items-center justify-center gap-3 text-xs text-[var(--text-muted)] font-medium">
+            <div className="flex -space-x-1.5">
+              {["💖", "🎂", "🐱", "✨"].map((emoji, i) => (
+                <div
+                  key={i}
+                  className="w-7 h-7 rounded-full bg-[var(--surface)] border border-[var(--border)] text-sm flex items-center justify-center shadow-sm"
+                >
+                  {emoji}
                 </div>
-                <h3 className="text-lg font-black text-stone-900 dark:text-white">
-                  {cat.name}
-                </h3>
-                <span className="text-xs font-bold text-amber-600 dark:text-amber-400 mb-2">
-                  {cat.tagline}
-                </span>
-                <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed mb-4">
-                  {cat.description}
-                </p>
-                <div className="mt-auto w-full pt-3 border-t border-stone-100 dark:border-stone-800 text-[11px] font-semibold text-stone-600 dark:text-stone-400">
-                  <span className="text-stone-400">Best for:</span> {cat.bestFor}
+              ))}
+            </div>
+            <span>10,000+ midnight surprises delivered</span>
+            <span className="w-1 h-1 rounded-full bg-[var(--border)] inline-block" />
+            <span className="text-[var(--success)] font-semibold">100% Free</span>
+          </div>
+        </section>
+
+        {/* ── HERO CARD PREVIEW ── */}
+        <section id="preview" className="w-full max-w-4xl mx-auto px-4 sm:px-6 pb-16 sm:pb-24">
+          <HeroInteractiveCardPreview />
+        </section>
+
+        {/* ── DIVIDER ── */}
+        <div className="section-divider mb-16 sm:mb-24" />
+
+        {/* ── MIDNIGHT COUNTDOWN ── */}
+        <section id="countdown" className="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-16 sm:pb-24">
+          <BirthdayCountdown />
+        </section>
+
+        {/* ── HOW IT WORKS ── */}
+        <section id="journey" className="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-16 sm:pb-24">
+          <ExperienceWalkthrough />
+        </section>
+
+        {/* ── FELINE MESSENGERS ── */}
+        <section
+          id="messengers"
+          className="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-16 sm:pb-24"
+        >
+          <CatSpotlightShowcase />
+        </section>
+
+        {/* ── TESTIMONIALS ── */}
+        <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-16 sm:pb-24">
+          <TestimonialsWall />
+        </section>
+
+        {/* ── ZERO-FRICTION PROMISES ── */}
+        <section className="w-full max-w-5xl mx-auto px-4 sm:px-6 pb-16 sm:pb-24">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {[
+              {
+                icon: ShieldCheck,
+                color: "text-emerald-500 dark:text-emerald-400",
+                bg: "bg-emerald-50 dark:bg-emerald-500/10",
+                border: "border-emerald-200 dark:border-emerald-500/25",
+                title: "Zero Signup or Password",
+                sub: "Ready in under 60 seconds",
+              },
+              {
+                icon: Music,
+                color: "text-violet-500 dark:text-violet-400",
+                bg: "bg-violet-50 dark:bg-violet-500/10",
+                border: "border-violet-200 dark:border-violet-500/25",
+                title: "Interactive Audio Magic",
+                sub: "Chimes, meows & ambient melodies",
+              },
+              {
+                icon: Gift,
+                color: "text-rose-500 dark:text-rose-400",
+                bg: "bg-rose-50 dark:bg-rose-500/10",
+                border: "border-rose-200 dark:border-rose-500/25",
+                title: "100% Free Forever",
+                sub: "Zero ads, zero subscriptions",
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className={`flex items-start gap-4 p-5 rounded-2xl border ${item.border} bg-[var(--surface)] shadow-sm`}
+              >
+                <div
+                  className={`w-11 h-11 rounded-xl ${item.bg} border ${item.border} flex items-center justify-center shrink-0`}
+                >
+                  <item.icon className={`w-5 h-5 ${item.color}`} />
+                </div>
+                <div>
+                  <p className="text-sm font-bold text-[var(--text-primary)]">{item.title}</p>
+                  <p className="text-xs text-[var(--text-muted)] mt-0.5">{item.sub}</p>
                 </div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* How It Works (Under 60 Seconds) */}
-        <section className="w-full my-12 py-10 px-4 rounded-3xl bg-stone-100/70 dark:bg-stone-900/40 border border-stone-200/60 dark:border-stone-800 max-w-4xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-black mb-8">
-            How WishCat Works in 3 Fast Steps
-          </h2>
+        {/* ── FINAL CTA ── */}
+        <section className="w-full max-w-5xl mx-auto px-4 sm:px-6 pb-24 sm:pb-32">
+          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#1a0d2e] via-[#0f0720] to-[#07030f] p-10 sm:p-16 text-center noise-overlay">
+            {/* Decorative blurs */}
+            <div className="absolute -top-20 right-0 w-72 h-72 rounded-full bg-rose-500/20 blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-20 left-0 w-64 h-64 rounded-full bg-amber-500/15 blur-3xl pointer-events-none" />
+            <div className="absolute inset-0 border border-white/5 rounded-3xl pointer-events-none" />
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
-            <div className="space-y-2 p-4 rounded-2xl bg-white dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-600 dark:text-orange-400 font-black flex items-center justify-center text-lg">
-                1
-              </div>
-              <h3 className="font-bold text-base">Enter the Details</h3>
-              <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
-                Add receiver&apos;s name, occasion, and your relation. Pick your vibe (funny, emotional, or roast).
+            <div className="relative z-10 space-y-5">
+              <span className="text-4xl sm:text-5xl animate-bounce inline-block">🎂✨💖</span>
+
+              <h2 className="font-serif text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight">
+                Ready to Make Their Birthday{" "}
+                <span className="loving-gradient-text">Unforgettable?</span>
+              </h2>
+
+              <p className="text-sm sm:text-base text-white/60 font-light max-w-md mx-auto leading-relaxed">
+                Create an emotional memory that will make them smile the instant
+                the clock strikes midnight.
               </p>
-            </div>
 
-            <div className="space-y-2 p-4 rounded-2xl bg-white dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 font-black flex items-center justify-center text-lg">
-                2
+              <div className="pt-2">
+                <Link
+                  href="/create/birthday"
+                  className="btn-primary text-base sm:text-lg px-10 py-5 inline-flex"
+                >
+                  <Sparkles className="w-5 h-5 shrink-0" />
+                  <span>Start Crafting Your Card Now</span>
+                  <ArrowRight className="w-5 h-5 shrink-0" />
+                </Link>
               </div>
-              <h3 className="font-bold text-base">Pick or Customize</h3>
-              <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
-                Choose from 72+ cat-crafted wishes, pick a custom photo frame, and choose your mascot cat.
+
+              <p className="text-xs text-white/30 pt-1">
+                No account needed · Works on all devices · Completely free
               </p>
-            </div>
-
-            <div className="space-y-2 p-4 rounded-2xl bg-white dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-600 dark:text-pink-400 font-black flex items-center justify-center text-lg">
-                3
-              </div>
-              <h3 className="font-bold text-base">Share via WhatsApp</h3>
-              <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
-                Get an instant link with rich preview images. They tap to watch the animated envelope unwrap!
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Privacy & Fast Mobile Guarantees */}
-        <section className="w-full max-w-4xl mx-auto my-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="flex items-center gap-3 p-4 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-sm text-left">
-            <ShieldCheck className="w-6 h-6 text-emerald-500 shrink-0" />
-            <div>
-              <p className="text-xs font-bold">Zero-Login & Privacy</p>
-              <p className="text-[11px] text-stone-500">Auto-deletes in 30 days</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 p-4 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-sm text-left">
-            <Zap className="w-6 h-6 text-amber-500 shrink-0" />
-            <div>
-              <p className="text-xs font-bold">Fast On Low-End Networks</p>
-              <p className="text-[11px] text-stone-500">Client-compressed &lt; 500 KB</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 p-4 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-sm text-left">
-            <Gift className="w-6 h-6 text-rose-500 shrink-0" />
-            <div>
-              <p className="text-xs font-bold">100% Free Forever</p>
-              <p className="text-[11px] text-stone-500">Zero subscriptions or ads</p>
             </div>
           </div>
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="w-full border-t border-stone-200 dark:border-stone-800 py-8 px-4 text-center text-xs text-stone-500 dark:text-stone-400">
-        <div className="max-w-md mx-auto space-y-2">
-          <p className="font-bold text-stone-800 dark:text-stone-200">
-            WishCat — Purr-fect Greeting Cards
-          </p>
-          <p>
-            Crafted for mobile joy, WhatsApp sharing, and genuine laughter.
-          </p>
-          <p className="text-[11px] text-stone-400 dark:text-stone-600">
-            © {new Date().getFullYear()} WishCat. All rights reserved.
-          </p>
+      {/* ── FOOTER ── */}
+      <footer className="border-t border-[var(--border)] py-12 px-4 bg-[var(--bg)]">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-8">
+            {/* Brand */}
+            <div>
+              <div className="flex items-center gap-2.5 mb-3">
+                <span className="text-2xl">🐱</span>
+                <span className="font-serif text-lg font-bold text-[var(--text-primary)]">
+                  Wish<span className="loving-gradient-text">Cat</span>
+                </span>
+              </div>
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed max-w-[200px]">
+                Crafted for mobile joy, WhatsApp sharing, and unforgettable midnight moments.
+              </p>
+            </div>
+
+            {/* Create */}
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] mb-3">
+                Create
+              </h3>
+              <ul className="space-y-2">
+                <li>
+                  <Link href="/create/birthday" className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors">
+                    Birthday Card
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/create/anniversary" className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors">
+                    Anniversary Card
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/c/demo" className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors">
+                    Live Demo
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Experience */}
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] mb-3">
+                Experience
+              </h3>
+              <ul className="space-y-2">
+                <li>
+                  <a href="#journey" className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors">
+                    How It Works
+                  </a>
+                </li>
+                <li>
+                  <a href="#messengers" className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors">
+                    Delivery Cats
+                  </a>
+                </li>
+                <li>
+                  <a href="#countdown" className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors">
+                    Midnight Clock
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="section-divider mb-6" />
+
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+            <p>© {new Date().getFullYear()} WishCat — An Elevated Birthday Experience</p>
+            <p className="flex items-center gap-1.5">
+              Made with <Heart className="w-3 h-3 text-rose-500 fill-rose-500" /> for midnight magic
+            </p>
+          </div>
         </div>
       </footer>
     </div>

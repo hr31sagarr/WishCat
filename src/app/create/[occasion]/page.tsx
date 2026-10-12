@@ -8,7 +8,7 @@ import { CreatorWizard } from "@/components/creator/CreatorWizard";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { SoundToggle } from "@/components/card/SoundToggle";
 import { Occasion } from "@/types/card";
-import { ArrowLeft, Sparkles } from "lucide-react";
+import { ArrowLeft, Cake, Heart } from "lucide-react";
 
 export default function CreatePage() {
   const params = useParams();
@@ -19,24 +19,34 @@ export default function CreatePage() {
   }
 
   const occasion = occasionParam as Occasion;
+  const isBirthday = occasion === "birthday";
 
   return (
     <CreatorProvider initialOccasion={occasion}>
-      <div className="min-h-screen bg-[#fdfbf7] dark:bg-[#0c0f17] text-stone-900 dark:text-stone-100 flex flex-col transition-colors duration-300">
-        {/* Navigation Bar */}
-        <header className="w-full max-w-4xl mx-auto px-4 py-4 sm:py-6 flex items-center justify-between">
+      <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] flex flex-col overflow-x-hidden">
+
+        {/* Ambient orbs */}
+        <div aria-hidden="true" className="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[400px] rounded-full bg-rose-500/8 dark:bg-rose-500/18 blur-[120px]" />
+          <div className="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-purple-600/5 dark:bg-purple-600/12 blur-[140px]" />
+        </div>
+
+        {/* Navigation */}
+        <header className="w-full max-w-4xl mx-auto px-4 py-4 sm:py-5 flex items-center justify-between z-20">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Home</span>
           </Link>
 
-          <Link href="/" className="flex items-center gap-2 select-none group">
-            <span className="text-2xl transform group-hover:scale-110 transition-transform">🐱</span>
-            <span className="font-black text-lg sm:text-xl tracking-tight bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500 bg-clip-text text-transparent">
-              WishCat
+          <Link href="/" className="flex items-center gap-2.5 select-none group">
+            <span className="text-2xl group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 inline-block">
+              🐱
+            </span>
+            <span className="font-serif text-lg sm:text-xl font-bold tracking-tight text-[var(--text-primary)]">
+              Wish<span className="loving-gradient-text">Cat</span>
             </span>
           </Link>
 
@@ -46,21 +56,24 @@ export default function CreatePage() {
           </div>
         </header>
 
-        {/* Main Content Area */}
-        <main className="flex-1 w-full max-w-4xl mx-auto px-4 py-3 sm:py-6 flex flex-col justify-center">
-          <div className="text-center mb-6">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 mb-2">
-              <Sparkles className="w-3.5 h-3.5" />
-              {occasion === "birthday" ? "Birthday Creator" : "Anniversary Creator"}
-            </span>
-          </div>
+        {/* Occasion badge */}
+        <div className="w-full max-w-4xl mx-auto px-4 pb-2 flex justify-center">
+          <span className={`pill inline-flex gap-2 shadow-sm ${isBirthday ? "pill-accent" : "pill-purple"}`}>
+            {isBirthday
+              ? <><Cake className="w-3 h-3" /><span>Birthday Celebration Studio</span></>
+              : <><Heart className="w-3 h-3 fill-current" /><span>Anniversary Celebration Studio</span></>
+            }
+          </span>
+        </div>
 
+        {/* Wizard */}
+        <main className="flex-1 w-full max-w-4xl mx-auto px-4 py-4 sm:py-8 flex flex-col justify-center z-10">
           <CreatorWizard />
         </main>
 
         {/* Footer */}
-        <footer className="py-4 text-center text-xs text-stone-400 dark:text-stone-600">
-          WishCat • Delivered with 100% genuine purrs
+        <footer className="py-6 text-center text-xs text-[var(--text-muted)]">
+          WishCat · Handcrafted with love and festive feline magic
         </footer>
       </div>
     </CreatorProvider>
