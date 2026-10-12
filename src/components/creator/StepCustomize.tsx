@@ -8,7 +8,7 @@ import { CatId, FrameId } from "@/types/card";
 import { CatRenderer } from "@/components/cats/CatRenderer";
 import { PrivacyNotice } from "@/components/ui/PrivacyNotice";
 import { compressImage } from "@/lib/compression";
-import { ArrowLeft, ArrowRight, Camera, Trash2, CheckCircle2, Plus } from "lucide-react";
+import { ArrowLeft, ArrowRight, Camera, Trash2, CheckCircle2, Plus, Palette } from "lucide-react";
 
 export function StepCustomize() {
   const {
@@ -16,7 +16,6 @@ export function StepCustomize() {
     frameId,
     photoBase64List,
     receiverName,
-    occasion,
     updateField,
     addPhotos,
     removePhoto,
@@ -62,27 +61,32 @@ export function StepCustomize() {
 
   return (
     <div className="space-y-7 animate-[fadeIn_0.25s_ease-out]">
-      <div className="text-center">
-        <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white tracking-tight">
-          Style & <span className="loving-gradient-text">Feline Companion</span>
+      {/* Step heading */}
+      <div className="text-center pb-2">
+        <div className="w-12 h-12 rounded-2xl bg-pink-50 dark:bg-pink-500/15 border border-pink-200 dark:border-pink-500/30 flex items-center justify-center mx-auto mb-3">
+          <Palette className="w-6 h-6 text-pink-500 dark:text-pink-400" />
+        </div>
+        <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-tight">
+          Style & Feline Companion
         </h2>
-        <p className="text-xs sm:text-sm text-pink-200/70 mt-1">
+        <p className="text-sm text-[var(--text-muted)] mt-1">
           Pick your delivery cat, photo frame, and attach cherished memories.
         </p>
       </div>
 
+      {/* Error */}
       {errorMessage && (
-        <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs sm:text-sm font-medium text-center">
+        <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 text-sm font-medium text-center">
           {errorMessage}
         </div>
       )}
 
-      {/* 1. CHOOSE CAT CHARACTER */}
+      {/* 1. Choose Cat */}
       <div className="space-y-3">
-        <label className="block text-xs font-semibold uppercase tracking-wider text-pink-300">
+        <label className="block text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
           1. Choose Your Delivery Cat
         </label>
-        <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+        <div className="grid grid-cols-3 gap-3">
           {CAT_CHARACTERS.map((cat) => {
             const isSelected = catId === cat.id;
             return (
@@ -90,24 +94,24 @@ export function StepCustomize() {
                 key={cat.id}
                 type="button"
                 onClick={() => updateField("catId", cat.id as CatId)}
-                className={`p-2.5 sm:p-3 rounded-2xl border transition-all cursor-pointer flex flex-col items-center text-center relative ${
+                className={`relative p-3 rounded-2xl border-2 transition-all cursor-pointer flex flex-col items-center text-center ${
                   isSelected
-                    ? "bg-gradient-to-b from-rose-500/20 to-purple-600/20 border-pink-400 ring-2 ring-pink-400/40 shadow-lg shadow-pink-500/15"
-                    : "bg-[#150b24]/90 border-pink-500/20 hover:border-pink-400/50 hover:bg-[#1c0f33]"
+                    ? "bg-[var(--accent-soft)] border-[var(--accent)] shadow-[0_0_0_3px_var(--accent-soft),0_4px_16px_rgba(244,63,94,0.2)]"
+                    : "bg-[var(--surface)] border-[var(--border)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
                 }`}
               >
                 {isSelected && (
                   <div className="absolute top-2 right-2">
-                    <CheckCircle2 className="w-4 h-4 text-pink-400" />
+                    <CheckCircle2 className="w-4 h-4 text-[var(--accent)]" />
                   </div>
                 )}
                 <div className="w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center">
                   <CatRenderer catId={cat.id} className="w-full h-full" interactive={false} />
                 </div>
-                <span className="text-xs sm:text-sm font-bold text-white mt-1">
+                <span className={`text-xs sm:text-sm font-bold mt-1 ${isSelected ? "text-[var(--accent)]" : "text-[var(--text-primary)]"}`}>
                   {cat.tagline.replace("The ", "")}
                 </span>
-                <span className="text-[10px] text-pink-200/60 line-clamp-1">
+                <span className="text-[10px] text-[var(--text-muted)] line-clamp-1 mt-0.5">
                   {cat.name}
                 </span>
               </button>
@@ -116,9 +120,9 @@ export function StepCustomize() {
         </div>
       </div>
 
-      {/* 2. CHOOSE FRAME */}
+      {/* 2. Choose Frame */}
       <div className="space-y-3">
-        <label className="block text-xs font-semibold uppercase tracking-wider text-pink-300">
+        <label className="block text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
           2. Choose a Photo Frame
         </label>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -129,40 +133,38 @@ export function StepCustomize() {
                 key={f.id}
                 type="button"
                 onClick={() => updateField("frameId", f.id as FrameId)}
-                className={`p-3 rounded-2xl border transition-all cursor-pointer flex flex-col items-center text-center ${
+                className={`p-3 rounded-xl border-2 transition-all cursor-pointer flex flex-col items-center text-center ${
                   isSelected
-                    ? "bg-gradient-to-b from-rose-500/20 to-purple-600/20 border-pink-400 text-pink-200 shadow-md shadow-pink-500/10"
-                    : "bg-[#150b24]/90 border-pink-500/20 text-pink-100/80 hover:border-pink-400/50 hover:bg-[#1c0f33]"
+                    ? "bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent)] shadow-[0_0_0_3px_var(--accent-soft)]"
+                    : "bg-[var(--surface)] border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)] hover:bg-[var(--accent-soft)]"
                 }`}
               >
                 <div className={`w-12 h-12 rounded-lg flex items-center justify-center mb-1.5 ${f.previewClass}`}>
                   <span className="text-xs font-bold">🖼️</span>
                 </div>
-                <span className="text-xs font-medium">
-                  {f.name}
-                </span>
+                <span className="text-xs font-semibold">{f.name}</span>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* 3. MULTI-PHOTO UPLOAD */}
+      {/* 3. Photo Upload */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <label className="block text-xs font-semibold uppercase tracking-wider text-pink-300">
-            3. Add Photos of {receiverName || "Friend"} (Optional)
+          <label className="block text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
+            3. Add Photos of {receiverName || "Friend"}{" "}
+            <span className="text-[10px] font-normal normal-case text-[var(--text-muted)]">(optional)</span>
           </label>
-          <span className="text-[11px] font-bold text-pink-300">
-            {photoBase64List.length} / 5 photos
+          <span className="text-[11px] font-bold text-[var(--accent)]">
+            {photoBase64List.length} / 5
           </span>
         </div>
 
         {photoError && (
-          <div className="text-xs text-rose-400 font-medium">{photoError}</div>
+          <div className="text-xs text-rose-600 dark:text-rose-400 font-medium">{photoError}</div>
         )}
 
-        {/* Hidden file input supporting multiple selection */}
         <input
           ref={fileInputRef}
           type="file"
@@ -172,12 +174,11 @@ export function StepCustomize() {
           className="hidden"
         />
 
-        {/* Photo Gallery Grid */}
         <div className="grid grid-cols-3 sm:grid-cols-5 gap-2.5">
           {photoBase64List.map((photo, idx) => (
             <div
               key={idx}
-              className="relative aspect-square rounded-2xl overflow-hidden border border-pink-400/40 shadow-sm group"
+              className="relative aspect-square rounded-xl overflow-hidden border border-[var(--border)] group shadow-sm"
             >
               <Image
                 src={photo}
@@ -186,36 +187,41 @@ export function StepCustomize() {
                 className="object-cover"
                 unoptimized
               />
+              {/* Overlay on hover */}
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all" />
               <button
                 type="button"
                 onClick={() => removePhoto(idx)}
                 aria-label={`Remove photo ${idx + 1}`}
-                className="absolute top-1 right-1 w-6 h-6 rounded-full bg-rose-500 text-white flex items-center justify-center shadow-md hover:bg-rose-600 active:scale-90 transition-all cursor-pointer"
+                className="absolute top-1 right-1 w-6 h-6 rounded-full bg-rose-500 text-white flex items-center justify-center shadow-md hover:bg-rose-600 active:scale-90 transition-all cursor-pointer opacity-0 group-hover:opacity-100"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
-              <span className="absolute bottom-1 left-1 bg-black/70 text-pink-300 text-[9px] font-bold px-1.5 py-0.5 rounded">
+              <span className="absolute bottom-1 left-1 bg-black/60 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
                 #{idx + 1}
               </span>
             </div>
           ))}
 
-          {/* Add more photo slot (if < 5) */}
+          {/* Add more slot */}
           {photoBase64List.length < 5 && (
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={isCompressing}
-              className="aspect-square rounded-2xl border-2 border-dashed border-pink-500/30 bg-[#150b24]/60 hover:bg-rose-950/25 hover:border-pink-400/60 transition-all cursor-pointer flex flex-col items-center justify-center gap-1 group text-center p-2"
+              className="aspect-square rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--bg-subtle)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] transition-all cursor-pointer flex flex-col items-center justify-center gap-1.5 group text-center p-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isCompressing ? (
-                <span className="text-[10px] text-pink-300 font-medium">Compressing...</span>
+                <span className="text-[10px] text-[var(--text-muted)] font-medium">Compressing…</span>
               ) : (
                 <>
-                  <div className="w-8 h-8 rounded-full bg-pink-500/10 text-pink-400 flex items-center justify-center group-hover:scale-110 transition-transform">
-                    {photoBase64List.length === 0 ? <Camera className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                  <div className="w-8 h-8 rounded-full bg-[var(--border)] flex items-center justify-center group-hover:scale-110 group-hover:bg-[var(--accent-soft)] transition-all">
+                    {photoBase64List.length === 0
+                      ? <Camera className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)]" />
+                      : <Plus className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)]" />
+                    }
                   </div>
-                  <span className="text-[10px] font-medium text-pink-200/80">
+                  <span className="text-[10px] font-medium text-[var(--text-muted)] group-hover:text-[var(--accent)]">
                     {photoBase64List.length === 0 ? "Add Photos" : "Add More"}
                   </span>
                 </>
@@ -224,20 +230,18 @@ export function StepCustomize() {
           )}
         </div>
 
-        <p className="text-[11px] text-pink-200/50">
+        <p className="text-[11px] text-[var(--text-muted)]">
           Upload up to 5 photos. Client-compressed for lightning-fast mobile loading.
         </p>
-
-        {/* Privacy badge */}
         <PrivacyNotice />
       </div>
 
-      {/* Navigation Buttons */}
+      {/* Navigation */}
       <div className="flex gap-3 pt-2">
         <button
           type="button"
           onClick={prevStep}
-          className="px-5 py-3.5 rounded-2xl bg-[#150b24] border border-pink-500/25 hover:border-pink-400/50 text-pink-200 font-medium text-sm transition-all cursor-pointer flex items-center gap-1.5"
+          className="btn-secondary px-5 py-3.5"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back</span>
@@ -245,10 +249,10 @@ export function StepCustomize() {
         <button
           type="button"
           onClick={() => nextStep()}
-          className="flex-1 flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 text-white font-bold text-sm shadow-xl shadow-rose-500/25 hover:shadow-pink-500/40 hover:scale-[1.01] active:scale-98 transition-all cursor-pointer"
+          className="btn-primary flex-1 py-3.5"
         >
           <span>Preview Experience</span>
-          <ArrowRight className="w-4 h-4 text-white" />
+          <ArrowRight className="w-4 h-4 shrink-0" />
         </button>
       </div>
     </div>

@@ -29,7 +29,7 @@ CREATE INDEX IF NOT EXISTS idx_cards_expires_at ON public.cards (expires_at);
 ALTER TABLE public.cards ENABLE ROW LEVEL SECURITY;
 
 -- Allow public read of cards (receiver page access without login)
-CREATE POLICY "Allow public read single card"c
+CREATE POLICY "Allow public read single card"
 ON public.cards
 FOR SELECT
 USING (true);

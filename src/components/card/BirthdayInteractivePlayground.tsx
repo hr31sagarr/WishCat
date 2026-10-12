@@ -83,16 +83,18 @@ export function BirthdayInteractivePlayground({
         </div>
       ))}
 
-      {/* ── 1. THE INTERACTIVE BIRTHDAY CAKE & CANDLE BLOWING ── */}
+      {/* ── 1. THE INTERACTIVE CAKE & CANDLE BLOWING ── */}
       <div className="rounded-3xl p-6 sm:p-8 glass-luxury shadow-xl mb-8 text-center border border-amber-500/20">
         <span className="text-xs font-black uppercase tracking-widest text-amber-600 dark:text-amber-400">
-          Make A Wish
+          {occasion === "anniversary" ? "Celebrate Love" : "Make A Wish"}
         </span>
         <h3 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white mt-1 mb-2">
-          Blow Out Your Candles 🎂
+          {occasion === "anniversary" ? "Celebration Cake & Candles 🎂" : "Blow Out Your Candles 🎂"}
         </h3>
         <p className="text-xs text-stone-500 dark:text-stone-400 mb-6 max-w-sm mx-auto">
-          Tap individual flames to extinguish them, or blow them all at once!
+          {occasion === "anniversary"
+            ? "Tap the candles to celebrate another sweet milestone year of love and togetherness!"
+            : "Tap individual flames to extinguish them, or blow them all at once!"}
         </p>
 
         <InteractiveCake
@@ -198,6 +200,16 @@ export function BirthdayInteractivePlayground({
             <p className="text-xs font-medium text-stone-500 dark:text-stone-400 mt-1">
               May this year make every single dream come true.
             </p>
+            <div className="mt-4 pt-3 border-t border-amber-500/20">
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(`✨ I just made a secret wish on my WishCat card: "${wishText}"! Thank you so much for the wonderful surprise! 🐾`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold shadow-md shadow-green-600/20 active:scale-95 transition-all"
+              >
+                <span>💬 Tell Sender via WhatsApp</span>
+              </a>
+            </div>
           </div>
         )}
       </div>

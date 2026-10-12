@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
+import Script from "next/script";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { PwaRegister } from "@/components/PwaRegister";
 import "./globals.css";
@@ -71,12 +72,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`dark ${inter.variable} ${playfair.variable}`}>
       <head>
         {/* Inline script: apply dark class BEFORE first paint to prevent FOUC */}
-        <script
+        <Script
+          id="theme-initializer"
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var s=localStorage.getItem('wishcat_theme');var d=document.documentElement;if(s==='dark'||(s!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches)){d.classList.add('dark');}else{d.classList.remove('dark');}}catch(e){}})();`,
+            __html: `(function(){try{var s=localStorage.getItem('wishcat_theme');var d=document.documentElement;if(s==='light'){d.classList.remove('dark');}else{d.classList.add('dark');}}catch(e){}})();`,
           }}
         />
       </head>

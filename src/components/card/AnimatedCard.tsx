@@ -11,6 +11,7 @@ import { PersonalizedMessageCard } from "./PersonalizedMessageCard";
 import { BirthdayStoryTimeline } from "./BirthdayStoryTimeline";
 import { MemoryStoryGallery } from "./MemoryStoryGallery";
 import { BirthdayInteractivePlayground } from "./BirthdayInteractivePlayground";
+import { LoveInteractivePlayground } from "./LoveInteractivePlayground";
 import { soundManager } from "@/lib/audio";
 import { CatId, FrameId, Occasion, Relation, Tone } from "@/types/card";
 import { CAT_CHARACTERS, TONES } from "@/lib/constants";
@@ -48,33 +49,43 @@ interface CardMidnightTime {
 function calculateCardMidnightTimeLeft(occasion: Occasion, birthdayDate?: string | null): CardMidnightTime | null {
   if (occasion !== "birthday") return null;
 
+  const MONTH_NAMES = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const now = new Date();
+
+  // If sender did not set a specific future birthday date, card is ready to unwrap immediately today!
+  if (!birthdayDate || !birthdayDate.trim()) {
+    return {
+      days: 0,
+      hours: 0,
+      minutes: 0,
+      seconds: 0,
+      isMidnightOrToday: true,
+      formattedTargetDate: `${MONTH_NAMES[now.getMonth() + 1]} ${now.getDate()}`,
+    };
+  }
+
   let targetMonth: number;
   let targetDay: number;
 
-  if (birthdayDate) {
-    const parts = birthdayDate.split("-");
-    if (parts.length === 3) {
-      targetMonth = parseInt(parts[1], 10);
-      targetDay = parseInt(parts[2], 10);
-    } else if (parts.length === 2) {
-      targetMonth = parseInt(parts[0], 10);
-      targetDay = parseInt(parts[1], 10);
-    } else {
-      const now = new Date();
-      targetMonth = now.getMonth() + 1;
-      targetDay = now.getDate() + 7;
-    }
+  const parts = birthdayDate.split("-");
+  if (parts.length === 3) {
+    targetMonth = parseInt(parts[1], 10);
+    targetDay = parseInt(parts[2], 10);
+  } else if (parts.length === 2) {
+    targetMonth = parseInt(parts[0], 10);
+    targetDay = parseInt(parts[1], 10);
   } else {
-    // If no birthday date was specified by sender, default to 7 days countdown
-    const now = new Date();
-    targetMonth = now.getMonth() + 1;
-    targetDay = now.getDate() + 7;
+    return {
+      days: 0,
+      hours: 0,
+      minutes: 0,
+      seconds: 0,
+      isMidnightOrToday: true,
+      formattedTargetDate: `${MONTH_NAMES[now.getMonth() + 1]} ${now.getDate()}`,
+    };
   }
 
-  const MONTH_NAMES = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const formattedTargetDate = `${MONTH_NAMES[targetMonth] || ""} ${targetDay}`;
-
-  const now = new Date();
   const yr = now.getFullYear();
   const isToday = now.getMonth() === targetMonth - 1 && now.getDate() === targetDay;
 
@@ -354,12 +365,21 @@ export function AnimatedCard({
             createdAt={card.created_at}
           />
 
-          {/* 3. Interactive Birthday Cake & Candles & Balloons & Secret Wishes */}
-          <BirthdayInteractivePlayground
-            receiverName={card.receiver_name}
-            occasion={card.occasion}
-            tone={card.tone}
-          />
+          {/* 3. Interactive Birthday Cake OR Love/Anniversary Playground */}
+          {card.occasion === "birthday" ? (
+            <BirthdayInteractivePlayground
+              receiverName={card.receiver_name}
+              occasion={card.occasion}
+              tone={card.tone}
+            />
+          ) : (
+            <LoveInteractivePlayground
+              receiverName={card.receiver_name}
+              relation={card.relation}
+              tone={card.tone}
+              years={card.age_or_years}
+            />
+          )}
 
           {/* 4. Memories / Photo Section (if photos present) */}
           <MemoryStoryGallery
@@ -372,6 +392,7 @@ export function AnimatedCard({
             receiverName={card.receiver_name}
             relation={card.relation}
             tone={card.tone}
+            occasion={card.occasion}
           />
 
           {/* 6. Framed Portrait */}

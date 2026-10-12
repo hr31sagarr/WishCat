@@ -177,6 +177,39 @@ export async function deleteExpiredCards(): Promise<{ deletedCards: number }> {
     return { deletedCards: count };
   }
 
+  // 1. Fetch expired cards to discover photos that need removal from storage
+  const { data: expiredCards } = await supabase
+    .from("cards")
+    .select("id, photo_path, photo_paths")
+    .lt("expires_at", new Date().toISOString());
+
+  if (expiredCards && expiredCards.length > 0) {
+    const filePathsToRemove: string[] = [];
+    for (const card of expiredCards) {
+      const paths: string[] = [];
+      if (Array.isArray(card.photo_paths)) paths.push(...card.photo_paths);
+      if (card.photo_path) paths.push(card.photo_path);
+
+      for (const p of paths) {
+        if (!p || p.startsWith("data:")) continue;
+        // Extract filename from public URL: .../card-photos/<filename>
+        const parts = p.split("/card-photos/");
+        if (parts.length > 1) {
+          filePathsToRemove.push(parts[1]);
+        }
+      }
+    }
+
+    if (filePathsToRemove.length > 0) {
+      try {
+        await supabase.storage.from("card-photos").remove(filePathsToRemove);
+      } catch (storageErr) {
+        console.error("Error removing expired photos from storage:", storageErr);
+      }
+    }
+  }
+
+  // 2. Delete the expired database records
   const { data, error } = await supabase
     .from("cards")
     .delete()

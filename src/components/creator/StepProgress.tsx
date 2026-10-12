@@ -9,54 +9,46 @@ interface StepProgressProps {
   onStepClick?: (step: number) => void;
 }
 
-const STEP_LABELS = [
-  "Details",
-  "Wish",
-  "Cat & Frame",
-  "Preview",
-];
+const STEP_LABELS = ["Details", "Wish", "Cat & Frame", "Preview"];
 
 export function StepProgress({ currentStep, onStepClick }: StepProgressProps) {
-  return (
-    <div className="w-full max-w-md mx-auto mb-8 px-2">
-      <div className="flex items-center justify-between relative">
-        {/* Background connector line */}
-        <div className="absolute top-1/2 left-0 w-full -translate-y-1/2 h-0.5 bg-[#29163e] z-0" />
-        {/* Active connector line */}
-        <div
-          className="absolute top-1/2 left-0 -translate-y-1/2 h-0.5 bg-gradient-to-r from-rose-500 via-pink-400 to-amber-300 transition-all duration-300 z-0"
-          style={{ width: `${((currentStep - 1) / 3) * 100}%` }}
-        />
+  const total = STEP_LABELS.length;
+  const progressPct = ((currentStep - 1) / (total - 1)) * 100;
 
+  return (
+    <div className="w-full max-w-lg mx-auto mb-6 px-2">
+      {/* Step labels row */}
+      <div className="flex items-start justify-between mb-3">
         {STEP_LABELS.map((label, idx) => {
           const stepNum = idx + 1;
           const isDone = stepNum < currentStep;
           const isActive = stepNum === currentStep;
 
           return (
-            <div key={label} className="flex flex-col items-center relative z-10">
+            <div key={label} className="flex flex-col items-center" style={{ width: `${100 / total}%` }}>
               <button
                 type="button"
                 onClick={() => isDone && onStepClick?.(stepNum)}
                 disabled={!isDone}
                 aria-label={`Step ${stepNum}: ${label}`}
-                className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs transition-all duration-200 ${
+                aria-current={isActive ? "step" : undefined}
+                className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs transition-all duration-300 mb-1.5 ${
                   isDone
-                    ? "bg-gradient-to-r from-rose-500 to-pink-500 text-white cursor-pointer hover:scale-105 shadow-md shadow-rose-500/35"
+                    ? "bg-gradient-to-r from-rose-500 to-pink-500 text-white cursor-pointer hover:scale-110 shadow-md shadow-rose-500/30"
                     : isActive
-                    ? "bg-gradient-to-r from-rose-500 via-pink-400 to-amber-300 text-white ring-4 ring-pink-500/25 shadow-lg scale-110"
-                    : "bg-[#140b24] text-pink-300/40 border border-pink-500/25"
+                    ? "bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 text-white ring-4 ring-rose-500/20 shadow-lg shadow-rose-500/30 scale-110"
+                    : "bg-[var(--surface)] border-2 border-[var(--border)] text-[var(--text-muted)]"
                 }`}
               >
                 {isDone ? <Check className="w-4 h-4 stroke-[3]" /> : stepNum}
               </button>
               <span
-                className={`text-[10px] sm:text-xs font-semibold mt-2 transition-colors ${
+                className={`text-[10px] sm:text-[11px] font-semibold text-center leading-tight transition-colors ${
                   isActive
-                    ? "text-pink-200"
+                    ? "text-[var(--accent)]"
                     : isDone
-                    ? "text-pink-300/80"
-                    : "text-pink-300/40"
+                    ? "text-[var(--text-secondary)]"
+                    : "text-[var(--text-muted)]"
                 }`}
               >
                 {label}
@@ -64,6 +56,11 @@ export function StepProgress({ currentStep, onStepClick }: StepProgressProps) {
             </div>
           );
         })}
+      </div>
+
+      {/* Unified progress track */}
+      <div className="progress-track mx-4">
+        <div className="progress-fill" style={{ width: `${progressPct}%` }} />
       </div>
     </div>
   );

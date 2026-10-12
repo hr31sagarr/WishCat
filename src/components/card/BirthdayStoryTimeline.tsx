@@ -2,61 +2,82 @@
 
 import React, { useState } from "react";
 import { Sparkles, Compass, Smile, Heart, Cake } from "lucide-react";
-import { Tone, Relation } from "@/types/card";
+import { Tone, Relation, Occasion } from "@/types/card";
 
 interface BirthdayStoryTimelineProps {
   receiverName: string;
   relation: Relation;
   tone: Tone;
+  occasion?: Occasion;
 }
 
 export function BirthdayStoryTimeline({
   receiverName,
   relation,
   tone,
+  occasion = "birthday",
 }: BirthdayStoryTimelineProps) {
   const [activeStep, setActiveStep] = useState<number | null>(null);
 
-  // Dynamic storytelling chapters tailored to the tone & relation
+  const isAnniversary = occasion === "anniversary";
+
+  // Dynamic storytelling chapters tailored to the tone & relation & occasion
   const chapters = [
     {
-      title: "Where it all started...",
+      title: isAnniversary ? "Where our story began..." : "Where it all started...",
       badge: "Chapter 1",
       icon: <Compass className="w-4 h-4 text-amber-500" />,
-      content:
-        tone === "roast"
-          ? `From the moment you entered our lives as a ${relation}, we knew peace and quiet were permanently off the table.`
+      content: isAnniversary
+        ? tone === "roast"
+          ? `From our very first date to today, you've somehow put up with me—truly the greatest achievement in modern history!`
           : tone === "emotional"
-          ? `Thinking back to the day you became such an irreplaceable part of life. You've brought unconditional warmth and light into every room.`
-          : `From day one, having you as a ${relation} guaranteed endless laughs, weird late-night ideas, and memories that make us smile every single time.`,
+          ? `Looking back to the day our paths crossed. Bringing love, warmth, and steady comfort into every single season since.`
+          : `From day one together, every adventure has been brighter, funnier, and more memorable than the last.`
+        : tone === "roast"
+        ? `From the moment you entered our lives as a ${relation}, we knew peace and quiet were permanently off the table.`
+        : tone === "emotional"
+        ? `Thinking back to the day you became such an irreplaceable part of life. You've brought unconditional warmth and light into every room.`
+        : `From day one, having you as a ${relation} guaranteed endless laughs, weird late-night ideas, and memories that make us smile every single time.`,
     },
     {
-      title: "Our funniest moments...",
+      title: isAnniversary ? "Our funniest memories together..." : "Our funniest moments...",
       badge: "Chapter 2",
       icon: <Smile className="w-4 h-4 text-rose-500" />,
-      content:
-        tone === "roast"
-          ? `Between questionable fashion choices and jokes only you laughed at, you've somehow made being goofy look like an art form.`
+      content: isAnniversary
+        ? tone === "roast"
+          ? `All the GPS arguments, burnt dinners, and inside jokes where we still laugh until we can't breathe.`
           : tone === "emotional"
-          ? `All the quiet smiles, unexpected shared giggles in crowded places, and inside jokes that require zero words to understand.`
-          : `All those unplanned adventures and times we laughed until our stomachs hurt. Life is undeniably 10x funnier with you around.`,
+          ? `The quiet smiles across crowded rooms, the late-night tea talks, and the comfort of being completely ourselves.`
+          : `All those unplanned road trips, late-night grocery runs, and goofy moments that make our bond one of a kind.`
+        : tone === "roast"
+        ? `Between questionable fashion choices and jokes only you laughed at, you've somehow made being goofy look like an art form.`
+        : tone === "emotional"
+        ? `All the quiet smiles, unexpected shared giggles in crowded places, and inside jokes that require zero words to understand.`
+        : `All those unplanned adventures and times we laughed until our stomachs hurt. Life is undeniably 10x funnier with you around.`,
     },
     {
-      title: "Things I'll always cherish...",
+      title: isAnniversary ? "Why I cherish you every single day..." : "Things I'll always cherish...",
       badge: "Chapter 3",
       icon: <Heart className="w-4 h-4 text-purple-500" />,
-      content:
-        tone === "roast"
-          ? `I cherish how you never let age get to you—mostly because you simply pretend time doesn't exist. Keep doing you!`
+      content: isAnniversary
+        ? tone === "roast"
+          ? `I cherish how you never let age get to us—mainly because we're both in denial together. Here's to forever!`
           : tone === "emotional"
-          ? `Your kindness, your strength, and how you show up when it matters most. Having you in our lives is one of life's greatest gifts.`
-          : `The loyalty, the warm conversations, and knowing that whatever happens, we've got each other's backs through thick and thin.`,
+          ? `Your kindness, your embrace, and the unwavering home you create in my heart. Being with you is life's sweetest gift.`
+          : `The unwavering support, the team effort, and knowing that with you by my side, anything is possible.`
+        : tone === "roast"
+        ? `I cherish how you never let age get to you—mostly because you simply pretend time doesn't exist. Keep doing you!`
+        : tone === "emotional"
+        ? `Your kindness, your strength, and how you show up when it matters most. Having you in our lives is one of life's greatest gifts.`
+        : `The loyalty, the warm conversations, and knowing that whatever happens, we've got each other's backs through thick and thin.`,
     },
     {
-      title: "And today... Celebrating YOU!",
+      title: isAnniversary ? "And today... Celebrating OUR Love!" : "And today... Celebrating YOU!",
       badge: "The Grand Finale",
-      icon: <Cake className="w-4 h-4 text-amber-500" />,
-      content: `May this year bring you boundless happiness, thrilling milestones, good health, and delicious cake. Have the most wonderful celebration, ${receiverName}! 🎂✨`,
+      icon: isAnniversary ? <Heart className="w-4 h-4 text-rose-500" /> : <Cake className="w-4 h-4 text-amber-500" />,
+      content: isAnniversary
+        ? `May our bond continue to flourish with deep love, endless laughter, and countless more beautiful tomorrows. Happy Anniversary, ${receiverName}! 🥂💖`
+        : `May this year bring you boundless happiness, thrilling milestones, good health, and delicious cake. Have the most wonderful celebration, ${receiverName}! 🎂✨`,
     },
   ];
 
@@ -67,10 +88,12 @@ export function BirthdayStoryTimeline({
           The Journey
         </span>
         <h3 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white mt-1">
-          Moments That Made Us ❤️
+          {isAnniversary ? "Cherished Moments Together ❤️" : "Moments That Made Us ❤️"}
         </h3>
         <p className="text-xs text-stone-500 dark:text-stone-400 mt-1 max-w-sm mx-auto">
-          A short walk through the chapters that make your friendship so special.
+          {isAnniversary
+            ? "A walk through the beautiful memories, laughter, and milestones along the way."
+            : "A short walk through the chapters that make your friendship so special."}
         </p>
       </div>
 
