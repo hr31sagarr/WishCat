@@ -2,6 +2,7 @@
 
 import type { CardRecord } from "@/lib/supabase/server";
 import React, { useState } from "react";
+import Link from "next/link";
 
 interface Props {
   card: CardRecord;
@@ -129,13 +130,13 @@ export default function CardView({ card }: Props) {
           >
             {copied ? "✓ Copied!" : "📋 Copy Link"}
           </button>
-          <a
+          <Link
             href="/"
             className="flex-1 flex items-center justify-center gap-2 px-4 py-3 text-white rounded-xl font-medium transition-colors text-sm"
             style={{ background: color }}
           >
             🎉 Create Your Own Card
-          </a>
+          </Link>
         </div>
       </div>
 

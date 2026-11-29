@@ -1,5 +1,6 @@
 export const dynamic = "force-dynamic";
 
+import Link from "next/link";
 import { getCardById } from "@/lib/supabase/server";
 import { decodeCardToken } from "@/lib/cardToken";
 import CardView from "@/components/card/CardView";
@@ -55,12 +56,12 @@ export default async function CardPage({ params, searchParams }: PageProps) {
           <p className="text-gray-600 mb-6">
             This card may have expired or the link is incorrect.
           </p>
-          <a
+          <Link
             href="/"
             className="inline-block px-6 py-3 bg-orange-500 text-white rounded-full font-semibold hover:bg-orange-600 transition-colors"
           >
             Create a Card 🎉
-          </a>
+          </Link>
         </div>
       </div>
     );

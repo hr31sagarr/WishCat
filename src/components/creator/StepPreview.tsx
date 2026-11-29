@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { useCreator } from "@/context/CreatorContext";
 
 interface Props {
@@ -176,13 +177,13 @@ export default function StepPreview({ onBack }: Props) {
             {isSubmitting ? "Creating…" : "🚀 Create & Share!"}
           </button>
         ) : (
-          <a
+          <Link
             href="/"
             className="flex-1 py-3 rounded-xl text-white font-semibold text-center transition-all hover:opacity-90"
             style={{ background: themeColor }}
           >
             Create Another Card 🎉
-          </a>
+          </Link>
         )}
       </div>
     </div>

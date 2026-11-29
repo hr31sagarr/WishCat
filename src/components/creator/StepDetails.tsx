@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import { useCreator } from "@/context/CreatorContext";
 import type { Occasion } from "@/context/CreatorContext";
 

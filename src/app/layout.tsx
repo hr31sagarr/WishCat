@@ -17,7 +17,11 @@ export const metadata: Metadata = {
   description: "Create beautiful personalized birthday, anniversary, and love cards with photos. Share with a link!",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html
       lang="en"
