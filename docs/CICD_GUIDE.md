@@ -47,10 +47,10 @@ jobs:
 
 ### The Steps
 1. **`actions/checkout@v4`**: Downloads your repository files into the Linux machine.
-2. **`actions/setup-node@v4`**: Installs Node.js version 20 and sets up caching so future runs are fast.
-3. **`npm ci`**: Installs your packages using `package-lock.json` exactly as they are locked.
+2. **`actions/setup-node@v4`**: Installs Node.js version 22 and sets up caching so future runs are fast.
+3. **`npm ci || npm install --legacy-peer-deps`**: Installs your packages using `package-lock.json` (with fallback if lockfile resolution differs across OSes).
 4. **`npm run lint`**: Runs ESLint to check for code style, bad practices, and broken links.
-5. **`npx tsc --noEmit`**: Compiles all TypeScript files without outputting JS, guaranteeing zero type errors.
+5. **`npm run typecheck`**: Runs `next typegen && tsc --noEmit` to generate Next.js route types and guarantee zero type errors.
 6. **`npm run build`**: Runs Next.js production build to verify that pages, routes, CSS, and fonts bundle without any errors.
 
 ---
@@ -75,7 +75,8 @@ Before clicking Deploy, expand the **"Environment Variables"** section and add t
 | `NEXT_PUBLIC_APP_URL` | Your production URL (e.g., `https://wishcat.vercel.app`) |
 | `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL (e.g., `https://xyz.supabase.co`) |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Your Supabase anonymous public key |
-| `SUPABASE_SERVICE_ROLE_KEY` | Your Supabase service role secret key |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Your Supabase publishable key (optional alternative to anon key) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Your Supabase service role secret key (optional, for admin/server ops) |
 | `CRON_SECRET` | A secret string for your cleanup cron job |
 
 ### Step 4: Click "Deploy"
@@ -117,7 +118,7 @@ If you ever see a red `❌` in GitHub:
 6. Run that exact command locally in your terminal to reproduce and fix it:
    ```bash
    npm run lint
-   npx tsc --noEmit
+   npm run typecheck
    ```
 7. Commit and push your fix:
    ```bash

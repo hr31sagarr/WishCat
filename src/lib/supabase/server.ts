@@ -1,16 +1,10 @@
 import { createClient } from "@supabase/supabase-js";
 import type { CreateCardInput } from "@/lib/validation";
+import { getSupabaseConfig } from "./config";
 
-const supabaseUrl =
-  process.env.NEXT_PUBLIC_SUPABASE_URL ||
-  "https://kgkwvrtdksbrllynjdoz.supabase.co";
+const { url, key } = getSupabaseConfig();
 
-const supabaseKey =
-  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-  "sb_publishable_6SmEzcKU8cTqeD88UHOZAQ_0aouS5qr";
-
-export const supabaseServer = createClient(supabaseUrl, supabaseKey);
+export const supabaseServer = createClient(url, key);
 
 export interface CardRecord {
   id: string;
