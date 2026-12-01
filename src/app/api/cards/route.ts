@@ -17,7 +17,8 @@ export async function POST(req: NextRequest) {
     if (!success) {
       return NextResponse.json(
         {
-          error: "Too many cards created from this network. Please wait a few minutes.",
+          error:
+            "Too many cards created from this network. Please wait a few minutes.",
           resetAt: reset,
         },
         { status: 429 }
@@ -25,12 +26,12 @@ export async function POST(req: NextRequest) {
     }
 
     // 2. Parse & validate
-    const body = await req.json();
+    const body: unknown = await req.json();
     const validationResult = createCardSchema.safeParse(body);
     if (!validationResult.success) {
       return NextResponse.json(
         {
-          error: "Invalid card data",
+          error: "Please double-check your card details and try again.",
           details: validationResult.error.flatten().fieldErrors,
         },
         { status: 400 }
@@ -54,12 +55,15 @@ export async function POST(req: NextRequest) {
     }
 
     // 4. Insert card
-    const { card, persistedToDb } = await insertCard(cardId, input, photoUrls);
+    const { card, persistedToDb, cardStylePersisted } = await insertCard(
+      cardId,
+      input,
+      photoUrls
+    );
 
-    // 5. Build share path — if not persisted, embed data in ?d= token for fallback
+    // 5. Build share path with graceful fallback tokens if DB or card_style isn't persisted
     let sharePath = `/c/${cardId}`;
     if (!persistedToDb) {
-      // Encode minimal card data (photos excluded from token to stay small)
       const tokenData = {
         id: cardId,
         receiver_name: card.receiver_name,
@@ -69,11 +73,17 @@ export async function POST(req: NextRequest) {
         tone: card.tone,
         sender_name: card.sender_name,
         theme_color: card.theme_color,
+        card_style: card.card_style,
         created_at: card.created_at,
         photo_urls: photoUrls,
       };
       const token = encodeCardToken(tokenData);
       sharePath = `/c/${cardId}?d=${token}`;
+    } else if (!cardStylePersisted && card.card_style) {
+      const styleToken = encodeCardToken(
+        card.card_style as Record<string, unknown>
+      );
+      sharePath = `/c/${cardId}?s=${styleToken}`;
     }
 
     return NextResponse.json(

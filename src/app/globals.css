@@ -1,26 +1,523 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fff9f5;
+  --foreground: #3b2624;
+  --surface: #ffffff;
+  --border: #f1ddd6;
+  --text-secondary: #7c635e;
+  --text-tertiary: #aa8f89;
+  --focus-ring: #eb6f82;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --font-sans: var(--font-sans-loaded), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-dm-serif), Georgia, serif;
+  --font-handwriting: var(--font-handwriting), cursive;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-variation-settings: "SOFT" 100;
+}
+
+/* Warm focus ring */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--focus-ring);
+}
+
+/* Cozy dreamy watercolor & rose-cream stationery backdrop */
+.bg-dots {
+  background-color: #fff9f5;
+  background-image:
+    radial-gradient(at 12% 14%, rgba(255, 182, 198, 0.28) 0px, transparent 48%),
+    radial-gradient(at 88% 18%, rgba(255, 214, 175, 0.28) 0px, transparent 50%),
+    radial-gradient(at 52% 88%, rgba(213, 195, 247, 0.22) 0px, transparent 54%),
+    radial-gradient(circle, #eccfc8 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+}
+
+/* Pillowy soft card elevation */
+.card-cuddle {
+  box-shadow:
+    0 14px 38px rgba(178, 102, 95, 0.08),
+    0 2px 10px rgba(178, 102, 95, 0.04);
+}
+
+/* Ruled cozy love-letter stationery paper */
+.stationery-ruled {
+  background-color: #fffcf9;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(235, 168, 176, 0.22) 31px,
+    rgba(235, 168, 176, 0.22) 32px
+  );
+  background-position: 0 12px;
+}
+
+/* Translucent pastel washi tape strip for Polaroids */
+.washi-tape {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 177, 193, 0.55) 0px,
+    rgba(255, 177, 193, 0.55) 8px,
+    rgba(255, 232, 209, 0.65) 8px,
+    rgba(255, 232, 209, 0.65) 16px
+  );
+  backdrop-filter: blur(2px);
+  box-shadow: 0 2px 6px rgba(140, 86, 78, 0.12);
+}
+
+.washi-tape-mint {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(167, 224, 196, 0.58) 0px,
+    rgba(167, 224, 196, 0.58) 8px,
+    rgba(255, 245, 214, 0.65) 8px,
+    rgba(255, 245, 214, 0.65) 16px
+  );
+  backdrop-filter: blur(2px);
+  box-shadow: 0 2px 6px rgba(140, 86, 78, 0.12);
+}
+
+/* Subtle luxury stationery paper texture */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(120, 70, 62, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(120, 70, 62, 0.02) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Vintage airmail striped border */
+.airmail-trim {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #eb6f82 0px,
+    #eb6f82 10px,
+    transparent 10px,
+    transparent 18px,
+    #6fa8e3 18px,
+    #6fa8e3 28px,
+    transparent 28px,
+    transparent 36px
+  );
+}
+
+/* 3D Perspective utilities for Envelope unboxing */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Smooth step transition */
+.step-enter {
+  animation: stepSlideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes stepSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pigeon wing flapping & flight trajectories */
+@keyframes wingFlapFront {
+  0%,
+  100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+  45% {
+    transform: rotate(-34deg) scaleY(0.84);
+  }
+}
+
+@keyframes wingFlapBack {
+  0%,
+  100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+  45% {
+    transform: rotate(28deg) scaleY(0.86);
+  }
+}
+
+@keyframes pigeonBob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(2deg);
+  }
+}
+
+@keyframes pigeonArrive {
+  0% {
+    opacity: 0;
+    transform: translate3d(-48vw, -22vh, 0) scale(0.55) rotate(-8deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(4vw, -4vh, 0) scale(1.04) rotate(3deg);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(-1vw, 1vh, 0) scale(1) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes pigeonDispatch {
+  0% {
+    opacity: 0;
+    transform: translate3d(-34vw, 10vh, 0) scale(0.8) rotate(8deg);
+  }
+  28% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.04) rotate(0deg);
+  }
+  52% {
+    opacity: 1;
+    transform: translate3d(2vw, -2vh, 0) scale(1.05) rotate(-3deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(46vw, -26vh, 0) scale(0.58) rotate(-14deg);
+  }
+}
+
+@keyframes cloudDrift {
+  0% {
+    transform: translateX(-8%);
+  }
+  50% {
+    transform: translateX(8%);
+  }
+  100% {
+    transform: translateX(-8%);
+  }
+}
+
+@keyframes featherFloat {
+  0% {
+    opacity: 0;
+    transform: translate(0, -10px) rotate(0deg);
+  }
+  20% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(28px, 64px) rotate(32deg);
+  }
+}
+
+@keyframes sealBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.2));
+  }
+  50% {
+    transform: scale(1.06);
+    filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.28));
+  }
+}
+
+@keyframes sealStamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.8) rotate(-12deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.92) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes cardEmerge {
+  0% {
+    opacity: 0;
+    transform: translateY(48px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes flameDance {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1) rotate(-2deg);
+  }
+  33% {
+    transform: translateX(-50%) scale(1.08, 0.94) rotate(2deg);
+  }
+  66% {
+    transform: translateX(-50%) scale(0.94, 1.09) rotate(-1deg);
+  }
+}
+
+@keyframes smokeWisp {
+  0% {
+    opacity: 0.7;
+    transform: translate(-50%, 0) scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -26px) scale(1.8);
+  }
+}
+
+@keyframes heartFloatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.7) rotate(-8deg);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-54px) scale(1.15) rotate(10deg);
+  }
+}
+
+@keyframes catBreathe {
+  0%,
+  100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(-2.5px) scaleY(1.02);
+  }
+}
+
+@keyframes catPurrWiggle {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1.03);
+  }
+  25% {
+    transform: rotate(-2.5deg) scale(1.05);
+  }
+  75% {
+    transform: rotate(2.5deg) scale(1.05);
+  }
+}
+
+@keyframes catTailWag {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes catEyeBlink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes lanternRise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.75);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-130px) scale(1.08);
+  }
+}
+
+.animate-heart-float {
+  animation: heartFloatUp 1.6s ease-out forwards;
+}
+
+.animate-cat-breathe {
+  animation: catBreathe 3.2s ease-in-out infinite;
+}
+
+.animate-cat-purr {
+  animation: catPurrWiggle 0.45s ease-in-out infinite;
+}
+
+.animate-cat-tail {
+  transform-origin: 34px 124px;
+  animation: catTailWag 2.6s ease-in-out infinite;
+}
+
+.animate-cat-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: catEyeBlink 4.6s ease-in-out infinite;
+}
+
+.animate-lantern-rise {
+  animation: lanternRise 3s ease-out forwards;
+}
+
+.animate-wing-front {
+  transform-origin: 42% 58%;
+  animation: wingFlapFront 0.42s ease-in-out infinite;
+}
+
+.animate-wing-back {
+  transform-origin: 48% 58%;
+  animation: wingFlapBack 0.42s ease-in-out infinite;
+}
+
+.animate-pigeon-bob {
+  animation: pigeonBob 2.2s ease-in-out infinite;
+}
+
+.animate-pigeon-arrive {
+  animation: pigeonArrive 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-pigeon-dispatch {
+  animation: pigeonDispatch 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-cloud-drift {
+  animation: cloudDrift 10s ease-in-out infinite;
+}
+
+.animate-feather {
+  animation: featherFloat 2.4s ease-out infinite;
+}
+
+.animate-seal-breathe {
+  animation: sealBreathe 2.1s ease-in-out infinite;
+}
+
+.animate-seal-stamp {
+  animation: sealStamp 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-card-emerge {
+  animation: cardEmerge 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-flame {
+  animation: flameDance 0.9s ease-in-out infinite;
+}
+
+.animate-smoke {
+  animation: smokeWisp 1.1s ease-out forwards;
+}
+
+/* Clean scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e9cfc7;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d8b5aa;
+}
+
+/* Button press effect */
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-wing-front,
+  .animate-wing-back,
+  .animate-pigeon-bob,
+  .animate-cloud-drift,
+  .animate-feather,
+  .animate-seal-breathe,
+  .animate-flame,
+  .animate-cat-breathe,
+  .animate-cat-purr,
+  .animate-cat-tail,
+  .animate-cat-blink {
+    animation: none !important;
+  }
+
+  .animate-pigeon-arrive,
+  .animate-pigeon-dispatch,
+  .animate-seal-stamp,
+  .animate-card-emerge,
+  .animate-heart-float,
+  .animate-lantern-rise,
+  .step-enter {
+    animation-duration: 0.05s !important;
+  }
+}
+
+/* Print keepsake styling */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #d6cec0 !important;
+  }
 }

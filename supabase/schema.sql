@@ -11,9 +11,18 @@ CREATE TABLE IF NOT EXISTS public.cards (
   tone TEXT,
   photo_urls TEXT[] DEFAULT '{}',
   sender_name TEXT,
-  theme_color TEXT DEFAULT '#f97316',
+  theme_color TEXT DEFAULT '#E8614D',
+  card_style JSONB DEFAULT '{}'::jsonb,
+  reactions JSONB DEFAULT '[]'::jsonb,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+-- Safe idempotent migrations for existing deployments
+ALTER TABLE public.cards
+  ADD COLUMN IF NOT EXISTS card_style JSONB DEFAULT '{}'::jsonb;
+
+ALTER TABLE public.cards
+  ADD COLUMN IF NOT EXISTS reactions JSONB DEFAULT '[]'::jsonb;
 
 -- Enable Row Level Security
 ALTER TABLE public.cards ENABLE ROW LEVEL SECURITY;
@@ -26,6 +35,12 @@ CREATE POLICY IF NOT EXISTS "Allow public read cards"
 -- Allow anyone to insert cards (anon/publishable key is enough)
 CREATE POLICY IF NOT EXISTS "Allow public insert cards"
   ON public.cards FOR INSERT TO anon, authenticated
+  WITH CHECK (true);
+
+-- Allow recipients to post reactions back to a shared card
+CREATE POLICY IF NOT EXISTS "Allow public react cards"
+  ON public.cards FOR UPDATE TO anon, authenticated
+  USING (true)
   WITH CHECK (true);
 
 -- Storage bucket for card photos

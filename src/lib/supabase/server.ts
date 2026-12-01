@@ -1,23 +1,26 @@
 import { createClient } from "@supabase/supabase-js";
 import type { CreateCardInput } from "@/lib/validation";
+import {
+  normalizeCardStyle,
+  type CardReactionEntry,
+  type CardRecord,
+} from "@/types/card";
 import { getSupabaseConfig } from "./config";
+
+export type { CardRecord };
 
 const { url, key } = getSupabaseConfig();
 
 export const supabaseServer = createClient(url, key);
 
-export interface CardRecord {
-  id: string;
-  receiver_name: string;
-  age_or_years?: number | null;
-  message: string;
-  occasion: string;
-  tone?: string | null;
-  photo_urls: string[];
-  sender_name?: string | null;
-  theme_color?: string | null;
-  created_at: string;
-}
+const ALLOWED_IMAGE_EXTS: Record<string, string> = {
+  "image/jpeg": "jpg",
+  "image/jpg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "image/gif": "gif",
+  "image/avif": "avif",
+};
 
 /**
  * Upload a single base64 photo to Supabase Storage.
@@ -29,16 +32,17 @@ export async function uploadCardPhoto(
   index: number
 ): Promise<string | null> {
   try {
-    // Strip data URI prefix if present
-    const matches = base64.match(/^data:([A-Za-z-+/]+);base64,(.+)$/);
+    const matches = base64.match(
+      /^data:([A-Za-z0-9+.-]+\/[A-Za-z0-9+.-]+);base64,(.+)$/
+    );
     let mimeType = "image/jpeg";
     let raw = base64;
     if (matches) {
-      mimeType = matches[1];
+      mimeType = matches[1].toLowerCase();
       raw = matches[2];
     }
 
-    const ext = mimeType.split("/")[1] ?? "jpg";
+    const ext = ALLOWED_IMAGE_EXTS[mimeType] ?? "jpg";
     const path = `cards/${cardId}/${index}.${ext}`;
 
     let buffer: Buffer | Uint8Array;
@@ -85,13 +89,21 @@ export async function uploadMultipleCardPhotos(
 }
 
 /**
- * Insert a card into Supabase. Returns { card, persistedToDb }.
+ * Insert a card into Supabase. Gracefully falls back if `card_style` or
+ * `reactions` columns have not yet been migrated on the remote database.
  */
 export async function insertCard(
   cardId: string,
   input: CreateCardInput,
   photoUrls: string[]
-): Promise<{ card: CardRecord; persistedToDb: boolean }> {
+): Promise<{
+  card: CardRecord;
+  persistedToDb: boolean;
+  cardStylePersisted: boolean;
+}> {
+  const normalizedStyle = normalizeCardStyle(input.card_style);
+  const now = new Date().toISOString();
+
   const cardData: CardRecord = {
     id: cardId,
     receiver_name: input.receiver_name,
@@ -101,8 +113,10 @@ export async function insertCard(
     tone: input.tone ?? null,
     photo_urls: photoUrls,
     sender_name: input.sender_name ?? null,
-    theme_color: input.theme_color ?? null,
-    created_at: new Date().toISOString(),
+    theme_color: input.theme_color ?? "#E8614D",
+    card_style: normalizedStyle,
+    reactions: [],
+    created_at: now,
   };
 
   try {
@@ -112,15 +126,58 @@ export async function insertCard(
       .select()
       .single();
 
-    if (error) {
-      console.error("DB insert error:", error.message);
-      return { card: cardData, persistedToDb: false };
+    if (!error) {
+      return {
+        card: cardData,
+        persistedToDb: true,
+        cardStylePersisted: true,
+      };
     }
 
-    return { card: cardData, persistedToDb: true };
+    // Retry without reactions/card_style if live schema hasn't migrated yet
+    const msg = error.message?.toLowerCase() ?? "";
+    if (msg.includes("card_style") || msg.includes("reactions")) {
+      const legacyPayload = {
+        id: cardData.id,
+        receiver_name: cardData.receiver_name,
+        age_or_years: cardData.age_or_years,
+        message: cardData.message,
+        occasion: cardData.occasion,
+        tone: cardData.tone,
+        photo_urls: cardData.photo_urls,
+        sender_name: cardData.sender_name,
+        theme_color: cardData.theme_color,
+        created_at: cardData.created_at,
+      };
+
+      const { error: fallbackError } = await supabaseServer
+        .from("cards")
+        .insert(legacyPayload)
+        .select()
+        .single();
+
+      if (!fallbackError) {
+        return {
+          card: cardData,
+          persistedToDb: true,
+          cardStylePersisted: false,
+        };
+      }
+    }
+
+    console.error("DB insert error:", error.message);
+    return {
+      card: cardData,
+      persistedToDb: false,
+      cardStylePersisted: false,
+    };
   } catch (err) {
     console.error("Unexpected DB error:", err);
-    return { card: cardData, persistedToDb: false };
+    return {
+      card: cardData,
+      persistedToDb: false,
+      cardStylePersisted: false,
+    };
   }
 }
 
@@ -141,5 +198,31 @@ export async function getCardById(
     return data as CardRecord;
   } catch {
     return null;
+  }
+}
+
+/**
+ * Appends a recipient Thank-You reaction to a card if DB supports `reactions`.
+ */
+export async function appendCardReaction(
+  cardId: string,
+  reaction: CardReactionEntry
+): Promise<{ persisted: boolean; reactions: CardReactionEntry[] }> {
+  try {
+    const existing = await getCardById(cardId);
+    const prev = Array.isArray(existing?.reactions) ? existing.reactions : [];
+    const next = [...prev.slice(-19), reaction];
+
+    const { error } = await supabaseServer
+      .from("cards")
+      .update({ reactions: next })
+      .eq("id", cardId);
+
+    if (error) {
+      return { persisted: false, reactions: next };
+    }
+    return { persisted: true, reactions: next };
+  } catch {
+    return { persisted: false, reactions: [reaction] };
   }
 }
